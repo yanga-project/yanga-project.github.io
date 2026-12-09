@@ -14,7 +14,7 @@ This creates the virtual environment and builds the site into `build/docs`. Open
 
 ## Add a sheet
 
-1. Write `docs/<name>.md`.
+1. Write `docs/<name>.md`, or `docs/<folder>/index.md` for a sheet with pages of its own; then `<name>` is `<folder>/index` in steps 2 and 3.
 2. Add it to the hidden toctree in `docs/index.md`.
 3. Add `("<name>", "<Title>")` to `sheets` in `docs/conf.py`. Entries with `None` are shown as not issued yet.
 
@@ -26,6 +26,7 @@ Write `docs/logbook/YYYY-MM-DD-<slug>.md` with a `# YYYY-MM-DD · Title` heading
 
 - `docs/_theme/drawing/` holds the Sphinx theme: `layout.html` draws the frame, the sheet index and the title block, and `static/` holds the stylesheet, logo and font.
 - The font is [osifont](https://github.com/hikikomori82/osifont) (LGPL3 with font exception).
+- `docs/_static/mermaid/` is a local copy of [Mermaid](https://github.com/mermaid-js/mermaid) 11.12.1 (MIT, see its `LICENSE`), the ESM build without source maps, so readers' browsers call no content delivery network.
 
 ## Deployment
 

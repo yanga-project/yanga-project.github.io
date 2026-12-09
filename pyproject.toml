@@ -10,4 +10,6 @@ dev = [
   "sphinx>=8",
   "sphinx-autobuild>=2024.10.3,<2025",
   "sphinx-llms-txt>=0.7",
+  "sphinx-needs>=9.3,<10",
+  "sphinxcontrib-mermaid>=2.0,<3",
 ]

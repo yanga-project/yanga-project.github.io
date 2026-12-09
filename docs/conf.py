@@ -5,7 +5,7 @@ project = "yanga-project"
 copyright = "2026, Alexandru Maxiniuc"
 author = "Alexandru Maxiniuc"
 
-extensions = ["myst_parser", "sphinx_llms_txt"]
+extensions = ["myst_parser", "sphinx_llms_txt", "sphinx_needs", "sphinxcontrib.mermaid"]
 myst_enable_extensions = ["colon_fence", "attrs_block"]
 source_suffix = [".md"]
 exclude_patterns = ["_build", "_theme", "Thumbs.db", ".DS_Store"]
@@ -21,9 +21,38 @@ html_context = {
     "sheets": [
         ("index", "Overview"),
         ("tools", "Tools"),
-        (None, "Workflows"),
+        ("workflows/index", "Workflows"),
+        ("design/index", "Design"),
+        ("glossary", "Glossary"),
         (None, "Trainings"),
         (None, "Examples"),
         ("logbook", "Logbook"),
     ],
+}
+
+# Mermaid from the local copy in _static/mermaid/, so readers' browsers call no content delivery network.
+html_static_path = ["_static"]
+mermaid_use_local = "mermaid/mermaid.esm.min.mjs"
+# The sheet is always light paper; a dark theme would draw pale lines on it.
+mermaid_light_theme = mermaid_dark_theme = "neutral"
+
+# The need and link types of the process and the platform design, as in the SPLedY trace model.
+needs_types = [
+    dict(directive="activity", title="Activity", prefix="ACT_", color="#D5E8D4", style="node"),
+    dict(directive="req", title="Requirement", prefix="R_", color="#BFD8D2", style="node"),
+    dict(directive="arch", title="Architecture Element", prefix="A_", color="#E1D5E7", style="node"),
+]
+needs_links = {
+    # An architecture element to the requirements it realises.
+    "realises": {"incoming": "is realised by", "outgoing": "realises"},
+}
+# A requirement that no architecture element realises is a violation; the build runs with -W, so it fails.
+needs_schema_definitions = {
+    "schemas": [
+        {
+            "id": "req-is-realised",
+            "select": {"properties": {"type": {"const": "req"}}},
+            "validate": {"network_back": {"realises": {"contains": {"local": {"properties": {"type": {"const": "arch"}}}}, "minContains": 1}}},
+        },
+    ]
 }

@@ -3,6 +3,9 @@
 ```{toctree}
 :hidden:
 tools
+workflows/index
+design/index
+glossary
 logbook
 ```
 
@@ -100,8 +103,10 @@ A software product line engineering platform. Tools, workflows and trainings for
 <tr><th>Item</th><th>Group</th><th>Part</th><th>Where</th></tr>
 <tr><td>1</td><td>Tools</td><td>yanga-core, product line concepts</td><td><a href="tools.html">Sheet 2</a></td></tr>
 <tr><td>2</td><td>Tools</td><td>yanga, build system backend for C/C++</td><td><a href="tools.html">Sheet 2</a></td></tr>
-<tr><td>3</td><td>Workflows</td><td>How a team works with the tools</td><td>Not issued</td></tr>
-<tr><td>4</td><td>Trainings</td><td>Hands-on product line engineering</td><td>Not issued</td></tr>
-<tr><td>5</td><td>Examples</td><td>Product lines built on the platform</td><td>Not issued</td></tr>
-<tr><td>6</td><td>Logbook</td><td>Notes from building the platform</td><td><a href="logbook.html">Sheet 6</a></td></tr>
+<tr><td>3</td><td>Workflows</td><td>How a product is developed with the product line</td><td><a href="workflows/index.html">Sheet 3</a></td></tr>
+<tr><td>4</td><td>Design</td><td>Requirements and the parts that realise them</td><td><a href="design/index.html">Sheet 4</a></td></tr>
+<tr><td>5</td><td>Glossary</td><td>The terms of the process and the design</td><td><a href="glossary.html">Sheet 5</a></td></tr>
+<tr><td>6</td><td>Trainings</td><td>Hands-on product line engineering</td><td>Not issued</td></tr>
+<tr><td>7</td><td>Examples</td><td>Product lines built on the platform</td><td>Not issued</td></tr>
+<tr><td>8</td><td>Logbook</td><td>Notes from building the platform</td><td><a href="logbook.html">Sheet 8</a></td></tr>
 </table>
