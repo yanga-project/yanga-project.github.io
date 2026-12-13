@@ -1,3 +1,0 @@
-# Design a platform
-
-Placeholder.

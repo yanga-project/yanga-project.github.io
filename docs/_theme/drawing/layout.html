@@ -24,12 +24,13 @@
   <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
   {#- The site is a drawing set: each entry in `sheets` (conf.py) is one sheet, None marks a sheet not issued yet.
-      Pages below a sheet's folder (logbook/...) belong to that sheet. #}
-  {%- set current = namespace(no=0, name="") %}
+      Pages below a sheet's folder (logbook/..., platform/...) belong to that sheet. #}
+  {%- set current = namespace(no=0, name="", chapters=false) %}
   <nav class="index" aria-label="Sheets">
     <a class="home" href="{{ pathto('index') }}"><img src="{{ pathto('_static/logo.svg', 1) }}" alt="">{{ project }}</a>
     {%- for doc, name in sheets %}
-    {%- if doc and (doc == pagename or pagename.startswith(doc ~ '/')) %}{% set current.no = loop.index %}{% set current.name = name %}
+    {%- set folder = doc[:-6] if doc and doc.endswith('/index') else doc %}
+    {%- if doc and (doc == pagename or pagename.startswith(folder ~ '/')) %}{% set current.no = loop.index %}{% set current.name = name %}{% set current.chapters = folder != doc %}
     <a class="current" href="{{ pathto(doc) }}"><span class="no">{{ loop.index }}</span>{{ name }}</a>
     {%- elif doc %}
     <a href="{{ pathto(doc) }}"><span class="no">{{ loop.index }}</span>{{ name }}</a>
@@ -43,6 +44,30 @@
     <a class="gh" href="https://github.com/yanga-project">GitHub</a>
   </nav>
 
+  {#- A sheet that is a folder lists its chapters beside every one of its pages: a column on wide screens, a menu on
+      narrow ones. toctree() returns the chapters of all sheets; the list takes only what is below the current sheet's
+      entry, with the sub-chapters and sections of the current chapter only. #}
+  {%- if current.chapters %}
+  {%- set branch = toctree(maxdepth=3, collapse=true, includehidden=true).split('<li class="toctree-l1 current">', 1) %}
+  {%- set mine = branch[1].split('<li class="toctree-l1', 1)[0].split('<ul', 1) if branch|length > 1 else [] %}
+  {%- set current.chapters = mine|length > 1 %}
+  {%- endif %}
+  {%- if current.chapters %}
+  <div class="with-chapters">
+  <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul{{ mine[1].rsplit('</ul>\n</li>', 1)[0] }}</ul></details></nav>
+  <script>
+    // On a narrow screen the chapters are a menu: closed until the reader opens it, closed again by a click outside or Escape.
+    {
+      const chapters = document.querySelector(".chapters details");
+      const narrow = window.matchMedia("(max-width: 760px)");
+      const fold = () => { chapters.open = !narrow.matches; };
+      fold();
+      narrow.addEventListener("change", fold);
+      document.addEventListener("click", (event) => { if (narrow.matches && !chapters.contains(event.target)) chapters.open = false; });
+      document.addEventListener("keydown", (event) => { if (narrow.matches && event.key === "Escape") chapters.open = false; });
+    }
+  </script>
+  {%- endif %}
   <div class="page" role="main">
   {% block body %}{{ body }}{% endblock %}
 
@@ -61,6 +86,9 @@
     </table>
   {%- endif %}
   </div>
+  {%- if current.chapters %}
+  </div>
+  {%- endif %}
 </main>
 <script>
   // Show the search words of a result page in the search box. Runs before sphinx_highlight.js removes them from the address.
