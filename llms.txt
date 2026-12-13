@@ -1,11 +1,21 @@
 # yanga-project
 
-> A software product line engineering platform. Tools, workflows and trainings for building one product line into many variants on many platforms. The variant is your product. The platform under it can be swapped.
+> A software product line engineering platform. A team describes its product line once: the features, the variants, the components and the platforms. Every product is built from that description. Your product is a variant on the platform you ship it on. The same variant can be built for whichever platform the use case needs. The platform can be for a target hardware or a test environment on your host machine.
 
 ## Docs
 
 - [yanga-project](/_sources/index.md.txt)
-- [Tools](/_sources/tools.md.txt)
+- [Software product line engineering process](/_sources/process/index.md.txt)
+- [Software product line engineering platform](/_sources/platform/index.md.txt)
+- [Overview](/_sources/platform/overview.md.txt)
+- [Building blocks](/_sources/platform/building-blocks.md.txt)
+- [ADR-001: Models as data](/_sources/platform/decisions/adr-001-models-as-data.md.txt)
+- [Decision records](/_sources/platform/decisions/index.md.txt)
+- [Deployment view](/_sources/platform/deployment-view.md.txt)
+- [Glossary](/_sources/platform/glossary.md.txt)
+- [Runtime view](/_sources/platform/runtime-view.md.txt)
+- [Use cases](/_sources/platform/use-cases.md.txt)
 - [Logbook](/_sources/logbook.md.txt)
 - [2026-10-21 · Why the site looks like a technical drawing](/_sources/logbook/2026-10-21-drawing-set.md.txt)
 - [2026-10-20 · yanga-project.dev is online](/_sources/logbook/2026-10-20-site-online.md.txt)
+- [Tools](/_sources/tools.md.txt)
