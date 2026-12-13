@@ -20,10 +20,8 @@ html_context = {
     # The drawing set, in sheet order. None marks a sheet that is not issued yet.
     "sheets": [
         ("index", "Overview"),
-        ("tools", "Tools"),
-        (None, "Workflows"),
-        (None, "Trainings"),
-        (None, "Examples"),
+        ("handbook/index", "Handbook"),
+        ("engineering/index", "Engineering"),
         ("logbook", "Logbook"),
     ],
 }
