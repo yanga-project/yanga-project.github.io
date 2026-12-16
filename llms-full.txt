@@ -171,33 +171,761 @@ Placeholder.
 
 # Use cases
 
-## Capture what the products have in common and where they differ
+```{toctree}
+:maxdepth: 1
 
-Placeholder.
+use-cases/feature-model
+use-cases/components
+use-cases/build-variant
+use-cases/testing
+use-cases/platform
+use-cases/platform-features
+use-cases/new-platform
+use-cases/reports
+```
 
-## Split the functionality into components that the variants share
 
-Placeholder.
+# Capture what the products have in common and where they differ
 
-## Build a variant for a platform with one command
+```{uc} Capture what the products have in common and where they differ
+:id: UC_FEATURE_MODEL
 
-Placeholder.
+The team sells several products from one product line. It wants to define in one place which features exist, which values they can take and how they depend on each other, and to record for each variant what it selects.
+```
 
-## Test a variant or one component without the target hardware
+## Feature toggle
 
-Placeholder.
+```{req} Feature toggle
+:id: REQ_FEATURE_TOGGLE
+:satisfies: UC_FEATURE_MODEL
 
-## Design a platform
+A user can define a feature toggle that switches one feature on or off for the whole product line.
+```
 
-Placeholder.
+A toggle is the smallest unit of variability: a variant has the feature or does not have it. Every artifact that differs between variants is switched by the same toggle.
 
-## Build the existing variants for a new platform without changing them
+## Feature parameter
 
-Placeholder.
+```{req} Feature parameter
+:id: REQ_FEATURE_PARAMETER
+:satisfies: UC_FEATURE_MODEL
 
-## Get documentation and reports for every product and platform
+A user can define a feature parameter: a value with a range.
+```
 
-Placeholder.
+A feature parameter is a value the team adjusts to what a customer needs. The range limits it to the values the product line supports.
+
+## Feature dependencies
+
+```{req} Feature dependencies
+:id: REQ_FEATURE_DEPENDENCIES
+:satisfies: UC_FEATURE_MODEL
+
+A user can define that a feature depends on another feature.
+```
+
+A dependency says that a feature is available only when another feature is selected.
+
+## Default values
+
+```{req} Default values
+:id: REQ_FEATURE_DEFAULTS
+:satisfies: UC_FEATURE_MODEL
+
+Every feature has a default value.
+```
+
+A new feature then has a defined value in every existing variant, and no variant has to be touched when a feature is added.
+
+## Feature selection in its own file
+
+```{req} Feature selection in its own file
+:id: REQ_FEATURE_SELECTION_FILE
+:satisfies: UC_FEATURE_MODEL
+
+A feature selection is a file separate from the feature model. Its values override the defaults for one configuration.
+```
+
+The feature model belongs to the whole product line; a selection belongs to one configuration. Kept apart, a change to one does not touch the other.
+
+## Feature selection of a variant
+
+```{req} Feature selection of a variant
+:id: REQ_VARIANT_FEATURE_SELECTION
+:satisfies: UC_FEATURE_MODEL
+
+The definition of a variant names the feature selection of that variant.
+```
+
+The components and the feature selection of a variant are defined in one place, the variant model.
+
+## Export for every artifact
+
+```{req} Export for every artifact
+:id: REQ_FEATURE_EXPORT
+:satisfies: UC_FEATURE_MODEL
+
+The feature configuration of a variant is exported in different formats that the artifacts of the product line use.
+```
+
+Code, documentation and tests are all configured from the same selection. Each needs it in a form it can use.
+
+## Text format
+
+```{req} Text format
+:id: REQ_FEATURE_TEXT_FORMAT
+:satisfies: UC_FEATURE_MODEL
+
+The feature model and every feature selection are text files.
+```
+
+Text files are reviewed and versioned like code, and a difference between two revisions can be read.
+
+## Graphical editor
+
+```{req} Graphical editor
+:id: REQ_FEATURE_EDITOR
+:satisfies: UC_FEATURE_MODEL
+
+A user can view and edit the feature configuration of a variant in a graphical editor.
+```
+
+The editor shows only the values the feature model allows, so a user does not need to know the text format.
+
+## Compare variants
+
+```{req} Compare variants
+:id: REQ_FEATURE_COMPARE
+:satisfies: UC_FEATURE_MODEL
+
+A user can compare the feature selections of several variants.
+```
+
+The differences between variants are read from the selections, without reading and comparing files side by side.
+
+## Feature selection in the report
+
+```{req} Feature selection in the report
+:id: REQ_FEATURE_REPORT
+:satisfies: UC_FEATURE_MODEL
+
+The report of a variant contains the feature selection the variant was built with.
+```
+
+A reader of the report sees the feature configuration of the variant without access to the project files.
+
+
+# Build a variant for a platform with one command
+
+```{uc} Build a variant for a platform with one command
+:id: UC_BUILD_VARIANT
+
+A user wants to build one variant for one platform, on a developer machine or in continuous integration. The user selects what to build: the variant, the platform and the build target. The pipeline then runs for that selection.
+```
+
+## User selection
+
+```{req} User selection
+:id: REQ_BUILD_USER_SELECTION
+:satisfies: UC_BUILD_VARIANT
+
+A user can select a variant, a platform and a build target. This user selection defines the scope of the pipeline run.
+```
+
+Each of the three is chosen from what the product line defines.
+
+## Build type
+
+```{req} Build type
+:id: REQ_BUILD_TYPE
+:satisfies: UC_BUILD_VARIANT
+
+A user can select a build type that the selected platform allows.
+```
+
+A build type is a named set of build options. The definition of a platform lists the build types that are available for it.
+
+## One command
+
+```{req} One command
+:id: REQ_BUILD_ONE_COMMAND
+:satisfies: UC_BUILD_VARIANT
+
+One command builds the selected scope, starting from a fresh checkout of the project.
+```
+
+The command installs what is missing before it builds. A developer machine and continuous integration run the same command.
+
+## Command independent of the build system
+
+```{req} Command independent of the build system
+:id: REQ_BUILD_SAME_COMMAND
+:satisfies: UC_BUILD_VARIANT
+
+The command that builds a variant is the same for every platform, whichever build system the platform uses.
+```
+
+The build system is the tool that compiles and links, and each platform names the one it uses in its definition. A user builds for a platform without learning its build system.
+
+## Separate build output
+
+```{req} Separate build output
+:id: REQ_BUILD_OUTPUT
+:satisfies: UC_BUILD_VARIANT
+
+The build output of each combination of variant, platform and build type is kept apart.
+```
+
+A change of the selection neither overwrites nor mixes the output of an earlier pipeline run.
+
+## Unknown variant or platform
+
+```{req} Unknown variant or platform
+:id: REQ_BUILD_UNKNOWN_SELECTION
+:satisfies: UC_BUILD_VARIANT
+
+A user selection that names a variant or a platform the product line does not define is rejected before the pipeline runs, with the unknown name in the message.
+```
+
+A wrong user selection is reported before the pipeline runs, not as a failure of one of its steps.
+
+## Information for other tools
+
+```{req} Information for other tools
+:id: REQ_BUILD_INFORMATION
+:satisfies: UC_BUILD_VARIANT
+
+The variants, the platforms and the build targets that can be built are available in a machine-readable form.
+```
+
+An IDE or a graphical user interface offers the possible user selections without reading the project files itself.
+
+
+# Split the functionality into components that the variants share
+
+```{uc} Split the functionality into components that the variants share
+:id: UC_COMPONENTS
+
+The team builds the functionality of its products once and uses it in several variants. It wants to define each unit of functionality on its own, and to say for each variant which units it is built from.
+```
+
+## Component definition
+
+```{req} Component definition
+:id: REQ_COMPONENT_DEFINITION
+:satisfies: UC_COMPONENTS
+
+A user can define a component with its sources, its tests and its documentation.
+```
+
+Everything that belongs to one unit of functionality is defined in one place, so the unit is used, tested and documented as a whole.
+
+## Component dependencies
+
+```{req} Component dependencies
+:id: REQ_COMPONENT_DEPENDENCIES
+:satisfies: UC_COMPONENTS
+
+A user can define which other components a component requires.
+```
+
+A variant that selects a component gets the components it requires without naming them.
+
+## Component groups
+
+```{req} Component groups
+:id: REQ_COMPONENT_GROUPS
+:satisfies: UC_COMPONENTS
+
+A user can define a component that groups other components.
+```
+
+A function of a product often consists of several components that are only used together. A group lets a variant select such a function as a whole, so no variant selects one part and misses another.
+
+## Alias components
+
+```{req} Alias components
+:id: REQ_COMPONENT_ALIAS
+:satisfies: UC_COMPONENTS
+
+A user can give a component an alias and refer to a component by its alias.
+```
+
+Several components can fill the same role. The other components refer to the role, and the selection decides which component fills it.
+
+## External components
+
+```{req} External components
+:id: REQ_COMPONENT_EXTERNAL
+:satisfies: UC_COMPONENTS
+
+A user can define a component whose sources come from an external repository at a fixed version, with the location of that repository.
+```
+
+A component shared with other SPLs is used without copying it. The fixed version keeps the build reproducible.
+
+## Components of a variant
+
+```{req} Components of a variant
+:id: REQ_VARIANT_COMPONENTS
+:satisfies: UC_COMPONENTS
+
+The definition of a variant names the components of that variant.
+```
+
+What a variant is built from is defined in one place, the variant model.
+
+## Definition next to the code
+
+```{req} Definition next to the code
+:id: REQ_COMPONENT_DEFINITION_FILES
+:satisfies: UC_COMPONENTS
+
+The component definitions can be spread over several files across the project.
+```
+
+A component is defined next to its code, and adding a component changes no central file.
+
+## Feature configuration in a component
+
+```{req} Feature configuration in a component
+:id: REQ_COMPONENT_FEATURE_CONFIGURATION
+:satisfies: UC_COMPONENTS
+
+The feature configuration of a variant is available to every component of that variant.
+```
+
+A component adapts to a variant through the features, not through a copy of the component for each variant.
+
+## Components in the report
+
+```{req} Components in the report
+:id: REQ_COMPONENT_REPORT
+:satisfies: UC_COMPONENTS
+
+The report of a variant lists the components the variant was built from.
+```
+
+A reader of the report sees what the variant consists of without access to the project files.
+
+
+# Build the existing variants for a new platform without changing them
+
+```{uc} Build the existing variants for a new platform without changing them
+:id: UC_NEW_PLATFORM
+
+The team gets a new target hardware, or wants a new test environment. It wants to build the variants it already has for the new platform, while the variants and their components stay as they are.
+```
+
+## Existing variants on a new platform
+
+```{req} Existing variants on a new platform
+:id: REQ_NEW_PLATFORM_VARIANTS
+:satisfies: UC_NEW_PLATFORM
+
+An existing variant builds for a newly defined platform without a change to the variant or to its components.
+```
+
+The work for a new platform is the platform. What is already tested stays untouched.
+
+## Another build system
+
+```{req} Another build system
+:id: REQ_NEW_PLATFORM_BUILD_SYSTEM
+:satisfies: UC_NEW_PLATFORM
+
+A new platform can use another build system than the existing platforms.
+```
+
+The choice of a platform is not limited by the build system the product line started with.
+
+## Model without a build system
+
+```{req} Model without a build system
+:id: REQ_MODEL_BUILD_SYSTEM_INDEPENDENT
+:satisfies: UC_NEW_PLATFORM
+
+The definitions of the features, variants, components and platforms contain nothing that belongs to one build system.
+```
+
+The definitions stay valid when a build system is added or replaced. What a build system needs is generated from them.
+
+
+# Design a platform
+
+```{uc} Design a platform
+:id: UC_PLATFORM
+
+A platform engineer provides what a variant is built for: a target hardware with its software environment, or a test environment on the host machine. They want to define the platform once, apart from the variants, so that every variant can be built for it.
+```
+
+## Platform definition
+
+```{req} Platform definition
+:id: REQ_PLATFORM_DEFINITION
+:satisfies: UC_PLATFORM
+
+A user can define a platform apart from the variants.
+```
+
+A platform and a variant have different owners and change for different reasons.
+
+## Components of a platform
+
+```{req} Components of a platform
+:id: REQ_PLATFORM_COMPONENTS
+:satisfies: UC_PLATFORM
+
+A platform can bring components of its own.
+```
+
+What belongs to the hardware or to the test environment is part of the platform, not of any variant.
+
+## Tools of a platform
+
+```{req} Tools of a platform
+:id: REQ_PLATFORM_TOOLS
+:satisfies: UC_PLATFORM
+
+A platform can declare the tools and the external repositories it needs. They are installed before the build.
+```
+
+A user builds for a platform without setting up its tools by hand.
+
+## Build of a platform
+
+```{req} Build of a platform
+:id: REQ_PLATFORM_BUILD
+:satisfies: UC_PLATFORM
+
+A platform defines its build system, its toolchain and the build types it allows.
+```
+
+How a variant is built is knowledge of the platform. The variant does not carry it.
+
+## Pipeline of a platform
+
+```{req} Pipeline of a platform
+:id: REQ_PLATFORM_PIPELINE
+:satisfies: UC_PLATFORM
+
+A platform can define the steps that build a variant for it.
+```
+
+The steps differ between platforms. A platform with its own pipeline runs only its own steps, and the pipelines of the other platforms stay as they are.
+
+## Steps of the project
+
+```{req} Steps of the project
+:id: REQ_PLATFORM_OWN_STEPS
+:satisfies: UC_PLATFORM
+
+A user can add a step of their own to a pipeline.
+```
+
+A project covers a need of its own without waiting for a new release of the tools.
+
+## Components and configuration of a variant for one platform
+
+```{req} Components and configuration of a variant for one platform
+:id: REQ_VARIANT_PLATFORM_ADDITIONS
+:satisfies: UC_PLATFORM
+
+A variant can name components and configuration that apply on one platform only.
+```
+
+A variant sometimes needs something on one platform that it does not need on the others.
+
+
+# Keep the platform features apart from the product features
+
+```{uc} Keep the platform features apart from the product features
+:id: UC_FEATURE_SCOPES
+
+The features of a product line have two scopes. Product features are what a customer sees. Platform features are how one platform realises the product, and setting them takes know-how of that platform. The team wants the two kept apart, so that application code does not come to depend on the options of one platform, and each selection is changed by its owner.
+```
+
+## Two feature models
+
+```{req} Two feature models
+:id: REQ_FEATURE_SCOPE_MODELS
+:satisfies: UC_FEATURE_SCOPES
+
+The product features and the features of a platform are defined in two separate feature models.
+```
+
+Application code reads only the product features, so it cannot come to depend on the options of one platform.
+
+## Feature models independent of each other
+
+```{req} Feature models independent of each other
+:id: REQ_FEATURE_SCOPE_INDEPENDENT
+:satisfies: UC_FEATURE_SCOPES
+
+Each feature model is complete on its own. Neither one includes the other or refers to it.
+```
+
+A model is viewed and edited alone, by the person who owns it.
+
+## Feature model of a platform
+
+```{req} Feature model of a platform
+:id: REQ_PLATFORM_FEATURE_MODEL
+:satisfies: UC_FEATURE_SCOPES
+
+A platform can have a feature model of its own.
+```
+
+The platform features belong to one platform. A platform without features of its own has no such model.
+
+## Feature selection of a platform
+
+```{req} Feature selection of a platform
+:id: REQ_PLATFORM_FEATURE_SELECTION
+:satisfies: UC_FEATURE_SCOPES
+
+A platform with a feature model of its own has a feature selection for it, which holds for every variant built for that platform.
+```
+
+The platform engineer sets the platform features once, for all variants.
+
+## Feature selection of a variant for a platform
+
+```{req} Feature selection of a variant for a platform
+:id: REQ_VARIANT_PLATFORM_FEATURE_SELECTION
+:satisfies: UC_FEATURE_SCOPES
+
+A variant can have a feature selection for the feature model of one platform, which overrides the feature selection of that platform.
+```
+
+A variant changes only the values it needs differently on that platform.
+
+## One feature model for each selection
+
+```{req} One feature model for each selection
+:id: REQ_FEATURE_SELECTION_ONE_MODEL
+:satisfies: UC_FEATURE_SCOPES
+
+Every feature selection belongs to exactly one feature model and sets no feature of the other.
+```
+
+A change to the platform does not touch the product selection of a variant, and a change to a variant does not touch the platform.
+
+## Each selection edited on its own
+
+```{req} Each selection edited on its own
+:id: REQ_FEATURE_SCOPE_EDIT
+:satisfies: UC_FEATURE_SCOPES
+
+A user can view and edit each of the three feature selections on its own.
+```
+
+Each selection is changed by its owner without opening the others.
+
+
+# Get documentation and reports for every product and platform
+
+```{uc} Get documentation and reports for every product and platform
+:id: UC_REPORTS
+
+The team has to show what it built and how well it is verified, for each product and for the product line as a whole. It wants the documentation and the verification results produced by the pipeline, not written by hand.
+```
+
+## Report of a variant
+
+```{req} Report of a variant
+:id: REQ_REPORT_VARIANT
+:satisfies: UC_REPORTS
+
+A report is built for each variant on every platform that is relevant for the variant.
+```
+
+Which platforms are relevant is decided for each variant, by what the variant is used for: the product, integration tests, simulations.
+
+## Documentation of the components
+
+```{req} Documentation of the components
+:id: REQ_REPORT_COMPONENT_DOCUMENTATION
+:satisfies: UC_REPORTS
+
+The report of a variant contains the documentation of each component of the variant.
+```
+
+The documentation of a product is put together from the documentation of its parts, in the same way as its code.
+
+## Report configured by the feature selection
+
+```{req} Report configured by the feature selection
+:id: REQ_REPORT_FEATURE_CONFIGURATION
+:satisfies: UC_REPORTS
+
+The report of a variant shows only the parts that are relevant for the feature selection of the variant.
+```
+
+The report describes the variant as it is built, without the parts the variant does not have.
+
+## Artifacts for the report
+
+```{req} Artifacts for the report
+:id: REQ_REPORT_ARTIFACTS
+:satisfies: UC_REPORTS
+
+A pipeline step can register artifacts that are relevant for the report, such as test results, coverage and traceability data.
+```
+
+The report is put together from what the steps of the pipeline produce, so a new kind of result needs no change to the report build.
+
+## Traceable elements
+
+```{req} Traceable elements
+:id: REQ_REPORT_TRACE_ELEMENTS
+:satisfies: UC_REPORTS
+
+A user can define elements of different types, each with an ID, and links between them. The report shows the elements and their links.
+```
+
+A reader follows the links from one element to the elements related to it.
+
+## Trace schema
+
+```{req} Trace schema
+:id: REQ_REPORT_TRACE_SCHEMA
+:satisfies: UC_REPORTS
+
+A user can define a schema for the links between the element types. The report build validates the elements against the schema and reports missing links.
+```
+
+A gap in the traceability is found by the build, not by a reader.
+
+## Aggregated report of a variant
+
+```{req} Aggregated report of a variant
+:id: REQ_REPORT_VARIANT_AGGREGATED
+:satisfies: UC_REPORTS
+
+One aggregated report for a variant contains the information from all platforms the variant was built for.
+```
+
+Some requirements are tested on one platform and others on another, so the report of one platform shows only a part of the traceability. Only the aggregated report shows the full picture for the variant.
+
+## Report of the product line
+
+```{req} Report of the product line
+:id: REQ_REPORT_PRODUCT_LINE
+:satisfies: UC_REPORTS
+
+One report for the product line links the report of every built variant.
+```
+
+A reader starts from the product line and reaches each product.
+
+## Pages of the project
+
+```{req} Pages of the project
+:id: REQ_REPORT_PROJECT_PAGES
+:satisfies: UC_REPORTS
+
+A project can add pages of its own to the reports.
+```
+
+A project documents what belongs to the product line as a whole, next to what is generated.
+
+
+# Test the components and the variants
+
+```{uc} Test the components and the variants
+:id: UC_TESTING
+
+A developer wants to know whether a component, several components together, or a whole variant work, after every change. They want to define the tests next to what they test, and to run them with the pipeline.
+```
+
+## Tests of a component
+
+```{req} Tests of a component
+:id: REQ_TEST_COMPONENT
+:satisfies: UC_TESTING
+
+A user can define tests for a component, in the definition of that component.
+```
+
+The tests belong to the component and go with it into every variant that uses it.
+
+## Tests of an integration of components
+
+```{req} Tests of an integration of components
+:id: REQ_TEST_INTEGRATION
+:satisfies: UC_TESTING
+
+A user can define a component that integrates other components and holds the tests of that integration.
+```
+
+Some behaviour shows only when several components work together. The integrating component tests them together, and the integrated components stay unchanged.
+
+## Tests of a variant
+
+```{req} Tests of a variant
+:id: REQ_TEST_VARIANT
+:satisfies: UC_TESTING
+
+A user can define tests for a variant.
+```
+
+A variant is tested as a whole, in the configuration that is delivered.
+
+## Test frameworks
+
+```{req} Test frameworks
+:id: REQ_TEST_FRAMEWORKS
+:satisfies: UC_TESTING
+
+A user can define tests for different test frameworks.
+```
+
+Different kinds of tests are written with different test frameworks.
+
+## Tests with the configuration of the variant
+
+```{req} Tests with the configuration of the variant
+:id: REQ_TEST_VARIANT_CONFIGURATION
+:satisfies: UC_TESTING
+
+The tests of a component are built with the feature configuration of the selected variant.
+```
+
+A component is tested the way it is configured in the product, not in a configuration made only for the test.
+
+## Run the tests of a variant
+
+```{req} Run the tests of a variant
+:id: REQ_TEST_RUN_VARIANT
+:satisfies: UC_TESTING
+
+One command builds and runs all tests of a variant.
+```
+
+One result says whether the variant as a whole passes.
+
+## Run the tests of one component
+
+```{req} Run the tests of one component
+:id: REQ_TEST_RUN_COMPONENT
+:satisfies: UC_TESTING
+
+A user can build and run the tests of one component of a variant without the tests of the other components.
+```
+
+A developer who works on one component gets its result quickly.
+
+## Test results in the report
+
+```{req} Test results in the report
+:id: REQ_TEST_REPORT
+:satisfies: UC_TESTING
+
+The report of a variant contains the test results and the code coverage of each component of the variant.
+```
+
+A reader of the report sees how well each part of the variant is tested.
 
 
 # Logbook

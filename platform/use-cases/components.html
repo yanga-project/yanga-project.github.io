@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split the functionality into components that the variants share · yanga-project</title>
+<link rel="icon" href="../../_static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
+<script src="../../_static/jquery.js?v=5d32c60e"></script>
+<script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+<script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+<script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+</head>
+<body>
+<main class="sheet entry">
+  <div class="zones top"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones under"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones left"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="zones right"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <nav class="index" aria-label="Sheets">
+    <a class="home" href="../../index.html"><img src="../../_static/logo.svg" alt="">yanga-project</a>
+    <a href="../../index.html"><span class="no">1</span>Overview</a>
+    <a href="../../process/index.html"><span class="no">2</span>SPLE Process</a>
+    <a class="current" href="../index.html"><span class="no">3</span>SPLE Platform</a>
+    <a href="../../logbook.html"><span class="no">4</span>Logbook</a>
+    <form class="find" action="../../search.html" method="get">
+      <input type="search" name="q" placeholder="Find" aria-label="Search the site">
+    </form>
+    <a class="gh" href="https://github.com/yanga-project">GitHub</a>
+  </nav>
+  <div class="with-chapters">
+  <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../use-cases.html">Use cases</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="feature-model.html">Capture what the products have in common and where they differ</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Split the functionality into components that the variants share</a></li>
+<li class="toctree-l3"><a class="reference internal" href="build-variant.html">Build a variant for a platform with one command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing.html">Test the components and the variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Design a platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform-features.html">Keep the platform features apart from the product features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="new-platform.html">Build the existing variants for a new platform without changing them</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reports.html">Get documentation and reports for every product and platform</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../building-blocks.html">Building blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../runtime-view.html">Runtime view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deployment-view.html">Deployment view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/index.html">Decision records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul></details></nav>
+  <script>
+    // On a narrow screen the chapters are a menu: closed until the reader opens it, closed again by a click outside or Escape.
+    {
+      const chapters = document.querySelector(".chapters details");
+      const narrow = window.matchMedia("(max-width: 760px)");
+      const fold = () => { chapters.open = !narrow.matches; };
+      fold();
+      narrow.addEventListener("change", fold);
+      document.addEventListener("click", (event) => { if (narrow.matches && !chapters.contains(event.target)) chapters.open = false; });
+      document.addEventListener("keydown", (event) => { if (narrow.matches && event.key === "Escape") chapters.open = false; });
+    }
+  </script>
+  <div class="page" role="main">
+  
+  <section id="split-the-functionality-into-components-that-the-variants-share">
+<h1>Split the functionality into components that the variants share</h1>
+<div class="need_container docutils container" id="SNCB-713a272a">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_uc docutils align-default" id="UC_COMPONENTS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Use case</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Split the functionality into components that the variants share</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#UC_COMPONENTS" title="UC_COMPONENTS">UC_COMPONENTS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">is satisfied by: <span class="satisfies"><span><a class="reference internal" href="#REQ_COMPONENT_ALIAS" title="UC_COMPONENTS">REQ_COMPONENT_ALIAS</a>, <a class="reference internal" href="#REQ_COMPONENT_DEFINITION" title="UC_COMPONENTS">REQ_COMPONENT_DEFINITION</a>, <a class="reference internal" href="#REQ_COMPONENT_DEFINITION_FILES" title="UC_COMPONENTS">REQ_COMPONENT_DEFINITION_FILES</a>, <a class="reference internal" href="#REQ_COMPONENT_DEPENDENCIES" title="UC_COMPONENTS">REQ_COMPONENT_DEPENDENCIES</a>, <a class="reference internal" href="#REQ_COMPONENT_EXTERNAL" title="UC_COMPONENTS">REQ_COMPONENT_EXTERNAL</a>, <a class="reference internal" href="#REQ_COMPONENT_FEATURE_CONFIGURATION" title="UC_COMPONENTS">REQ_COMPONENT_FEATURE_CONFIGURATION</a>, <a class="reference internal" href="#REQ_COMPONENT_GROUPS" title="UC_COMPONENTS">REQ_COMPONENT_GROUPS</a>, <a class="reference internal" href="#REQ_COMPONENT_REPORT" title="UC_COMPONENTS">REQ_COMPONENT_REPORT</a>, <a class="reference internal" href="#REQ_VARIANT_COMPONENTS" title="UC_COMPONENTS">REQ_VARIANT_COMPONENTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The team builds the functionality of its products once and uses it in several variants. It wants to define each unit of functionality on its own, and to say for each variant which units it is built from.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="component-definition">
+<h2>Component definition</h2>
+<div class="need_container docutils container" id="SNCB-792cae9f">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_COMPONENT_DEFINITION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Component definition</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_COMPONENT_DEFINITION" title="REQ_COMPONENT_DEFINITION">REQ_COMPONENT_DEFINITION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_COMPONENTS" title="REQ_COMPONENT_DEFINITION">UC_COMPONENTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can define a component with its sources, its tests and its documentation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Everything that belongs to one unit of functionality is defined in one place, so the unit is used, tested and documented as a whole.</p>
+</section>
+<section id="component-dependencies">
+<h2>Component dependencies</h2>
+<div class="need_container docutils container" id="SNCB-2c851712">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_COMPONENT_DEPENDENCIES">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Component dependencies</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_COMPONENT_DEPENDENCIES" title="REQ_COMPONENT_DEPENDENCIES">REQ_COMPONENT_DEPENDENCIES</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_COMPONENTS" title="REQ_COMPONENT_DEPENDENCIES">UC_COMPONENTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can define which other components a component requires.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A variant that selects a component gets the components it requires without naming them.</p>
+</section>
+<section id="component-groups">
+<h2>Component groups</h2>
+<div class="need_container docutils container" id="SNCB-de9204d0">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_COMPONENT_GROUPS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Component groups</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_COMPONENT_GROUPS" title="REQ_COMPONENT_GROUPS">REQ_COMPONENT_GROUPS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_COMPONENTS" title="REQ_COMPONENT_GROUPS">UC_COMPONENTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can define a component that groups other components.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A function of a product often consists of several components that are only used together. A group lets a variant select such a function as a whole, so no variant selects one part and misses another.</p>
+</section>
+<section id="alias-components">
+<h2>Alias components</h2>
+<div class="need_container docutils container" id="SNCB-8646bdc0">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_COMPONENT_ALIAS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Alias components</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_COMPONENT_ALIAS" title="REQ_COMPONENT_ALIAS">REQ_COMPONENT_ALIAS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_COMPONENTS" title="REQ_COMPONENT_ALIAS">UC_COMPONENTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can give a component an alias and refer to a component by its alias.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Several components can fill the same role. The other components refer to the role, and the selection decides which component fills it.</p>
+</section>
+<section id="external-components">
+<h2>External components</h2>
+<div class="need_container docutils container" id="SNCB-2585d54f">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_COMPONENT_EXTERNAL">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">External components</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_COMPONENT_EXTERNAL" title="REQ_COMPONENT_EXTERNAL">REQ_COMPONENT_EXTERNAL</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_COMPONENTS" title="REQ_COMPONENT_EXTERNAL">UC_COMPONENTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can define a component whose sources come from an external repository at a fixed version, with the location of that repository.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A component shared with other SPLs is used without copying it. The fixed version keeps the build reproducible.</p>
+</section>
+<section id="components-of-a-variant">
+<h2>Components of a variant</h2>
+<div class="need_container docutils container" id="SNCB-f36c7585">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_VARIANT_COMPONENTS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Components of a variant</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_VARIANT_COMPONENTS" title="REQ_VARIANT_COMPONENTS">REQ_VARIANT_COMPONENTS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_COMPONENTS" title="REQ_VARIANT_COMPONENTS">UC_COMPONENTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The definition of a variant names the components of that variant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>What a variant is built from is defined in one place, the variant model.</p>
+</section>
+<section id="definition-next-to-the-code">
+<h2>Definition next to the code</h2>
+<div class="need_container docutils container" id="SNCB-73c82ab5">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_COMPONENT_DEFINITION_FILES">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Definition next to the code</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_COMPONENT_DEFINITION_FILES" title="REQ_COMPONENT_DEFINITION_FILES">REQ_COMPONENT_DEFINITION_FILES</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_COMPONENTS" title="REQ_COMPONENT_DEFINITION_FILES">UC_COMPONENTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The component definitions can be spread over several files across the project.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A component is defined next to its code, and adding a component changes no central file.</p>
+</section>
+<section id="feature-configuration-in-a-component">
+<h2>Feature configuration in a component</h2>
+<div class="need_container docutils container" id="SNCB-0dd0d4a8">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_COMPONENT_FEATURE_CONFIGURATION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Feature configuration in a component</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_COMPONENT_FEATURE_CONFIGURATION" title="REQ_COMPONENT_FEATURE_CONFIGURATION">REQ_COMPONENT_FEATURE_CONFIGURATION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_COMPONENTS" title="REQ_COMPONENT_FEATURE_CONFIGURATION">UC_COMPONENTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The feature configuration of a variant is available to every component of that variant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A component adapts to a variant through the features, not through a copy of the component for each variant.</p>
+</section>
+<section id="components-in-the-report">
+<h2>Components in the report</h2>
+<div class="need_container docutils container" id="SNCB-9d96530e">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_COMPONENT_REPORT">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Components in the report</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_COMPONENT_REPORT" title="REQ_COMPONENT_REPORT">REQ_COMPONENT_REPORT</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_COMPONENTS" title="REQ_COMPONENT_REPORT">UC_COMPONENTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The report of a variant lists the components the variant was built from.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A reader of the report sees what the variant consists of without access to the project files.</p>
+</section>
+</section>
+
+
+    <table class="title" aria-label="Title block">
+      <tr><th colspan="2">Title</th></tr>
+      <tr><td colspan="2" class="big">yanga-project</td></tr>
+      <tr><th>Dwg no.</th><th>Kind</th></tr>
+      <tr><td>YP-003</td><td>An SPLE platform</td></tr>
+      <tr><th>Sheet</th><th>Name</th></tr>
+      <tr><td>3 / 4</td><td>SPLE Platform</td></tr>
+      <tr><th>Scale</th><th>Projection</th></tr>
+      <tr><td>1 : n variants</td><td><img src="../../_static/logo.svg" alt="First-angle projection"></td></tr>
+      <tr><th>Drawn</th><th>Date</th></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+    </table>
+  </div>
+  </div>
+</main>
+<script>
+  // Show the search words of a result page in the search box. Runs before sphinx_highlight.js removes them from the address.
+  const highlight = new URLSearchParams(window.location.search).get("highlight");
+  if (highlight) document.querySelector(".find input").value = highlight;
+</script>
+</body>
+</html>

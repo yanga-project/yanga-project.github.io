@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test the components and the variants · yanga-project</title>
+<link rel="icon" href="../../_static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
+<script src="../../_static/jquery.js?v=5d32c60e"></script>
+<script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+<script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+<script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+</head>
+<body>
+<main class="sheet entry">
+  <div class="zones top"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones under"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones left"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="zones right"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <nav class="index" aria-label="Sheets">
+    <a class="home" href="../../index.html"><img src="../../_static/logo.svg" alt="">yanga-project</a>
+    <a href="../../index.html"><span class="no">1</span>Overview</a>
+    <a href="../../process/index.html"><span class="no">2</span>SPLE Process</a>
+    <a class="current" href="../index.html"><span class="no">3</span>SPLE Platform</a>
+    <a href="../../logbook.html"><span class="no">4</span>Logbook</a>
+    <form class="find" action="../../search.html" method="get">
+      <input type="search" name="q" placeholder="Find" aria-label="Search the site">
+    </form>
+    <a class="gh" href="https://github.com/yanga-project">GitHub</a>
+  </nav>
+  <div class="with-chapters">
+  <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../use-cases.html">Use cases</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="feature-model.html">Capture what the products have in common and where they differ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="components.html">Split the functionality into components that the variants share</a></li>
+<li class="toctree-l3"><a class="reference internal" href="build-variant.html">Build a variant for a platform with one command</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Test the components and the variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Design a platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform-features.html">Keep the platform features apart from the product features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="new-platform.html">Build the existing variants for a new platform without changing them</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reports.html">Get documentation and reports for every product and platform</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../building-blocks.html">Building blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../runtime-view.html">Runtime view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deployment-view.html">Deployment view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/index.html">Decision records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul></details></nav>
+  <script>
+    // On a narrow screen the chapters are a menu: closed until the reader opens it, closed again by a click outside or Escape.
+    {
+      const chapters = document.querySelector(".chapters details");
+      const narrow = window.matchMedia("(max-width: 760px)");
+      const fold = () => { chapters.open = !narrow.matches; };
+      fold();
+      narrow.addEventListener("change", fold);
+      document.addEventListener("click", (event) => { if (narrow.matches && !chapters.contains(event.target)) chapters.open = false; });
+      document.addEventListener("keydown", (event) => { if (narrow.matches && event.key === "Escape") chapters.open = false; });
+    }
+  </script>
+  <div class="page" role="main">
+  
+  <section id="test-the-components-and-the-variants">
+<h1>Test the components and the variants</h1>
+<div class="need_container docutils container" id="SNCB-2b3e0872">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_uc docutils align-default" id="UC_TESTING">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Use case</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Test the components and the variants</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#UC_TESTING" title="UC_TESTING">UC_TESTING</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">is satisfied by: <span class="satisfies"><span><a class="reference internal" href="#REQ_TEST_COMPONENT" title="UC_TESTING">REQ_TEST_COMPONENT</a>, <a class="reference internal" href="#REQ_TEST_FRAMEWORKS" title="UC_TESTING">REQ_TEST_FRAMEWORKS</a>, <a class="reference internal" href="#REQ_TEST_INTEGRATION" title="UC_TESTING">REQ_TEST_INTEGRATION</a>, <a class="reference internal" href="#REQ_TEST_REPORT" title="UC_TESTING">REQ_TEST_REPORT</a>, <a class="reference internal" href="#REQ_TEST_RUN_COMPONENT" title="UC_TESTING">REQ_TEST_RUN_COMPONENT</a>, <a class="reference internal" href="#REQ_TEST_RUN_VARIANT" title="UC_TESTING">REQ_TEST_RUN_VARIANT</a>, <a class="reference internal" href="#REQ_TEST_VARIANT" title="UC_TESTING">REQ_TEST_VARIANT</a>, <a class="reference internal" href="#REQ_TEST_VARIANT_CONFIGURATION" title="UC_TESTING">REQ_TEST_VARIANT_CONFIGURATION</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A developer wants to know whether a component, several components together, or a whole variant work, after every change. They want to define the tests next to what they test, and to run them with the pipeline.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="tests-of-a-component">
+<h2>Tests of a component</h2>
+<div class="need_container docutils container" id="SNCB-0a6ca9d4">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_COMPONENT">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Tests of a component</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_TEST_COMPONENT" title="REQ_TEST_COMPONENT">REQ_TEST_COMPONENT</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_COMPONENT">UC_TESTING</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can define tests for a component, in the definition of that component.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The tests belong to the component and go with it into every variant that uses it.</p>
+</section>
+<section id="tests-of-an-integration-of-components">
+<h2>Tests of an integration of components</h2>
+<div class="need_container docutils container" id="SNCB-24e0ebfc">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_INTEGRATION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Tests of an integration of components</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_TEST_INTEGRATION" title="REQ_TEST_INTEGRATION">REQ_TEST_INTEGRATION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_INTEGRATION">UC_TESTING</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can define a component that integrates other components and holds the tests of that integration.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Some behaviour shows only when several components work together. The integrating component tests them together, and the integrated components stay unchanged.</p>
+</section>
+<section id="tests-of-a-variant">
+<h2>Tests of a variant</h2>
+<div class="need_container docutils container" id="SNCB-bd2b5bf0">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_VARIANT">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Tests of a variant</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_TEST_VARIANT" title="REQ_TEST_VARIANT">REQ_TEST_VARIANT</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_VARIANT">UC_TESTING</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can define tests for a variant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A variant is tested as a whole, in the configuration that is delivered.</p>
+</section>
+<section id="test-frameworks">
+<h2>Test frameworks</h2>
+<div class="need_container docutils container" id="SNCB-e2568d4d">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_FRAMEWORKS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Test frameworks</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_TEST_FRAMEWORKS" title="REQ_TEST_FRAMEWORKS">REQ_TEST_FRAMEWORKS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_FRAMEWORKS">UC_TESTING</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can define tests for different test frameworks.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Different kinds of tests are written with different test frameworks.</p>
+</section>
+<section id="tests-with-the-configuration-of-the-variant">
+<h2>Tests with the configuration of the variant</h2>
+<div class="need_container docutils container" id="SNCB-87875ada">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_VARIANT_CONFIGURATION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Tests with the configuration of the variant</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_TEST_VARIANT_CONFIGURATION" title="REQ_TEST_VARIANT_CONFIGURATION">REQ_TEST_VARIANT_CONFIGURATION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_VARIANT_CONFIGURATION">UC_TESTING</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The tests of a component are built with the feature configuration of the selected variant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A component is tested the way it is configured in the product, not in a configuration made only for the test.</p>
+</section>
+<section id="run-the-tests-of-a-variant">
+<h2>Run the tests of a variant</h2>
+<div class="need_container docutils container" id="SNCB-f5b5b5fc">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_RUN_VARIANT">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Run the tests of a variant</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_TEST_RUN_VARIANT" title="REQ_TEST_RUN_VARIANT">REQ_TEST_RUN_VARIANT</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_RUN_VARIANT">UC_TESTING</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>One command builds and runs all tests of a variant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>One result says whether the variant as a whole passes.</p>
+</section>
+<section id="run-the-tests-of-one-component">
+<h2>Run the tests of one component</h2>
+<div class="need_container docutils container" id="SNCB-cdfd9502">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_RUN_COMPONENT">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Run the tests of one component</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_TEST_RUN_COMPONENT" title="REQ_TEST_RUN_COMPONENT">REQ_TEST_RUN_COMPONENT</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_RUN_COMPONENT">UC_TESTING</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can build and run the tests of one component of a variant without the tests of the other components.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A developer who works on one component gets its result quickly.</p>
+</section>
+<section id="test-results-in-the-report">
+<h2>Test results in the report</h2>
+<div class="need_container docutils container" id="SNCB-6bd91ff6">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_REPORT">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Test results in the report</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_TEST_REPORT" title="REQ_TEST_REPORT">REQ_TEST_REPORT</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_REPORT">UC_TESTING</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The report of a variant contains the test results and the code coverage of each component of the variant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A reader of the report sees how well each part of the variant is tested.</p>
+</section>
+</section>
+
+
+    <table class="title" aria-label="Title block">
+      <tr><th colspan="2">Title</th></tr>
+      <tr><td colspan="2" class="big">yanga-project</td></tr>
+      <tr><th>Dwg no.</th><th>Kind</th></tr>
+      <tr><td>YP-003</td><td>An SPLE platform</td></tr>
+      <tr><th>Sheet</th><th>Name</th></tr>
+      <tr><td>3 / 4</td><td>SPLE Platform</td></tr>
+      <tr><th>Scale</th><th>Projection</th></tr>
+      <tr><td>1 : n variants</td><td><img src="../../_static/logo.svg" alt="First-angle projection"></td></tr>
+      <tr><th>Drawn</th><th>Date</th></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+    </table>
+  </div>
+  </div>
+</main>
+<script>
+  // Show the search words of a result page in the search box. Runs before sphinx_highlight.js removes them from the address.
+  const highlight = new URLSearchParams(window.location.search).get("highlight");
+  if (highlight) document.querySelector(".find input").value = highlight;
+</script>
+</body>
+</html>

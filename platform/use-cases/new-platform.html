@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the existing variants for a new platform without changing them · yanga-project</title>
+<link rel="icon" href="../../_static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
+<script src="../../_static/jquery.js?v=5d32c60e"></script>
+<script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+<script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+<script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+</head>
+<body>
+<main class="sheet entry">
+  <div class="zones top"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones under"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones left"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="zones right"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <nav class="index" aria-label="Sheets">
+    <a class="home" href="../../index.html"><img src="../../_static/logo.svg" alt="">yanga-project</a>
+    <a href="../../index.html"><span class="no">1</span>Overview</a>
+    <a href="../../process/index.html"><span class="no">2</span>SPLE Process</a>
+    <a class="current" href="../index.html"><span class="no">3</span>SPLE Platform</a>
+    <a href="../../logbook.html"><span class="no">4</span>Logbook</a>
+    <form class="find" action="../../search.html" method="get">
+      <input type="search" name="q" placeholder="Find" aria-label="Search the site">
+    </form>
+    <a class="gh" href="https://github.com/yanga-project">GitHub</a>
+  </nav>
+  <div class="with-chapters">
+  <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../use-cases.html">Use cases</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="feature-model.html">Capture what the products have in common and where they differ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="components.html">Split the functionality into components that the variants share</a></li>
+<li class="toctree-l3"><a class="reference internal" href="build-variant.html">Build a variant for a platform with one command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing.html">Test the components and the variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Design a platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform-features.html">Keep the platform features apart from the product features</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Build the existing variants for a new platform without changing them</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reports.html">Get documentation and reports for every product and platform</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../building-blocks.html">Building blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../runtime-view.html">Runtime view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deployment-view.html">Deployment view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/index.html">Decision records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul></details></nav>
+  <script>
+    // On a narrow screen the chapters are a menu: closed until the reader opens it, closed again by a click outside or Escape.
+    {
+      const chapters = document.querySelector(".chapters details");
+      const narrow = window.matchMedia("(max-width: 760px)");
+      const fold = () => { chapters.open = !narrow.matches; };
+      fold();
+      narrow.addEventListener("change", fold);
+      document.addEventListener("click", (event) => { if (narrow.matches && !chapters.contains(event.target)) chapters.open = false; });
+      document.addEventListener("keydown", (event) => { if (narrow.matches && event.key === "Escape") chapters.open = false; });
+    }
+  </script>
+  <div class="page" role="main">
+  
+  <section id="build-the-existing-variants-for-a-new-platform-without-changing-them">
+<h1>Build the existing variants for a new platform without changing them</h1>
+<div class="need_container docutils container" id="SNCB-aed16d43">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_uc docutils align-default" id="UC_NEW_PLATFORM">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Use case</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Build the existing variants for a new platform without changing them</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#UC_NEW_PLATFORM" title="UC_NEW_PLATFORM">UC_NEW_PLATFORM</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">is satisfied by: <span class="satisfies"><span><a class="reference internal" href="#REQ_MODEL_BUILD_SYSTEM_INDEPENDENT" title="UC_NEW_PLATFORM">REQ_MODEL_BUILD_SYSTEM_INDEPENDENT</a>, <a class="reference internal" href="#REQ_NEW_PLATFORM_BUILD_SYSTEM" title="UC_NEW_PLATFORM">REQ_NEW_PLATFORM_BUILD_SYSTEM</a>, <a class="reference internal" href="#REQ_NEW_PLATFORM_VARIANTS" title="UC_NEW_PLATFORM">REQ_NEW_PLATFORM_VARIANTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The team gets a new target hardware, or wants a new test environment. It wants to build the variants it already has for the new platform, while the variants and their components stay as they are.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="existing-variants-on-a-new-platform">
+<h2>Existing variants on a new platform</h2>
+<div class="need_container docutils container" id="SNCB-07672550">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_NEW_PLATFORM_VARIANTS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Existing variants on a new platform</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_NEW_PLATFORM_VARIANTS" title="REQ_NEW_PLATFORM_VARIANTS">REQ_NEW_PLATFORM_VARIANTS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_NEW_PLATFORM" title="REQ_NEW_PLATFORM_VARIANTS">UC_NEW_PLATFORM</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>An existing variant builds for a newly defined platform without a change to the variant or to its components.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The work for a new platform is the platform. What is already tested stays untouched.</p>
+</section>
+<section id="another-build-system">
+<h2>Another build system</h2>
+<div class="need_container docutils container" id="SNCB-1e06bf2f">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_NEW_PLATFORM_BUILD_SYSTEM">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Another build system</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_NEW_PLATFORM_BUILD_SYSTEM" title="REQ_NEW_PLATFORM_BUILD_SYSTEM">REQ_NEW_PLATFORM_BUILD_SYSTEM</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_NEW_PLATFORM" title="REQ_NEW_PLATFORM_BUILD_SYSTEM">UC_NEW_PLATFORM</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A new platform can use another build system than the existing platforms.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The choice of a platform is not limited by the build system the product line started with.</p>
+</section>
+<section id="model-without-a-build-system">
+<h2>Model without a build system</h2>
+<div class="need_container docutils container" id="SNCB-8bf7c7a2">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_MODEL_BUILD_SYSTEM_INDEPENDENT">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Model without a build system</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_MODEL_BUILD_SYSTEM_INDEPENDENT" title="REQ_MODEL_BUILD_SYSTEM_INDEPENDENT">REQ_MODEL_BUILD_SYSTEM_INDEPENDENT</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_NEW_PLATFORM" title="REQ_MODEL_BUILD_SYSTEM_INDEPENDENT">UC_NEW_PLATFORM</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The definitions of the features, variants, components and platforms contain nothing that belongs to one build system.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The definitions stay valid when a build system is added or replaced. What a build system needs is generated from them.</p>
+</section>
+</section>
+
+
+    <table class="title" aria-label="Title block">
+      <tr><th colspan="2">Title</th></tr>
+      <tr><td colspan="2" class="big">yanga-project</td></tr>
+      <tr><th>Dwg no.</th><th>Kind</th></tr>
+      <tr><td>YP-003</td><td>An SPLE platform</td></tr>
+      <tr><th>Sheet</th><th>Name</th></tr>
+      <tr><td>3 / 4</td><td>SPLE Platform</td></tr>
+      <tr><th>Scale</th><th>Projection</th></tr>
+      <tr><td>1 : n variants</td><td><img src="../../_static/logo.svg" alt="First-angle projection"></td></tr>
+      <tr><th>Drawn</th><th>Date</th></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+    </table>
+  </div>
+  </div>
+</main>
+<script>
+  // Show the search words of a result page in the search box. Runs before sphinx_highlight.js removes them from the address.
+  const highlight = new URLSearchParams(window.location.search).get("highlight");
+  if (highlight) document.querySelector(".find input").value = highlight;
+</script>
+</body>
+</html>

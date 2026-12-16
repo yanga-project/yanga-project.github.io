@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get documentation and reports for every product and platform · yanga-project</title>
+<link rel="icon" href="../../_static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
+<script src="../../_static/jquery.js?v=5d32c60e"></script>
+<script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+<script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+<script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+</head>
+<body>
+<main class="sheet entry">
+  <div class="zones top"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones under"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones left"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="zones right"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <nav class="index" aria-label="Sheets">
+    <a class="home" href="../../index.html"><img src="../../_static/logo.svg" alt="">yanga-project</a>
+    <a href="../../index.html"><span class="no">1</span>Overview</a>
+    <a href="../../process/index.html"><span class="no">2</span>SPLE Process</a>
+    <a class="current" href="../index.html"><span class="no">3</span>SPLE Platform</a>
+    <a href="../../logbook.html"><span class="no">4</span>Logbook</a>
+    <form class="find" action="../../search.html" method="get">
+      <input type="search" name="q" placeholder="Find" aria-label="Search the site">
+    </form>
+    <a class="gh" href="https://github.com/yanga-project">GitHub</a>
+  </nav>
+  <div class="with-chapters">
+  <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../use-cases.html">Use cases</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="feature-model.html">Capture what the products have in common and where they differ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="components.html">Split the functionality into components that the variants share</a></li>
+<li class="toctree-l3"><a class="reference internal" href="build-variant.html">Build a variant for a platform with one command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing.html">Test the components and the variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Design a platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform-features.html">Keep the platform features apart from the product features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="new-platform.html">Build the existing variants for a new platform without changing them</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Get documentation and reports for every product and platform</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../building-blocks.html">Building blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../runtime-view.html">Runtime view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deployment-view.html">Deployment view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/index.html">Decision records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul></details></nav>
+  <script>
+    // On a narrow screen the chapters are a menu: closed until the reader opens it, closed again by a click outside or Escape.
+    {
+      const chapters = document.querySelector(".chapters details");
+      const narrow = window.matchMedia("(max-width: 760px)");
+      const fold = () => { chapters.open = !narrow.matches; };
+      fold();
+      narrow.addEventListener("change", fold);
+      document.addEventListener("click", (event) => { if (narrow.matches && !chapters.contains(event.target)) chapters.open = false; });
+      document.addEventListener("keydown", (event) => { if (narrow.matches && event.key === "Escape") chapters.open = false; });
+    }
+  </script>
+  <div class="page" role="main">
+  
+  <section id="get-documentation-and-reports-for-every-product-and-platform">
+<h1>Get documentation and reports for every product and platform</h1>
+<div class="need_container docutils container" id="SNCB-3ff24e13">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_uc docutils align-default" id="UC_REPORTS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Use case</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Get documentation and reports for every product and platform</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#UC_REPORTS" title="UC_REPORTS">UC_REPORTS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">is satisfied by: <span class="satisfies"><span><a class="reference internal" href="#REQ_REPORT_ARTIFACTS" title="UC_REPORTS">REQ_REPORT_ARTIFACTS</a>, <a class="reference internal" href="#REQ_REPORT_COMPONENT_DOCUMENTATION" title="UC_REPORTS">REQ_REPORT_COMPONENT_DOCUMENTATION</a>, <a class="reference internal" href="#REQ_REPORT_FEATURE_CONFIGURATION" title="UC_REPORTS">REQ_REPORT_FEATURE_CONFIGURATION</a>, <a class="reference internal" href="#REQ_REPORT_PRODUCT_LINE" title="UC_REPORTS">REQ_REPORT_PRODUCT_LINE</a>, <a class="reference internal" href="#REQ_REPORT_PROJECT_PAGES" title="UC_REPORTS">REQ_REPORT_PROJECT_PAGES</a>, <a class="reference internal" href="#REQ_REPORT_TRACE_ELEMENTS" title="UC_REPORTS">REQ_REPORT_TRACE_ELEMENTS</a>, <a class="reference internal" href="#REQ_REPORT_TRACE_SCHEMA" title="UC_REPORTS">REQ_REPORT_TRACE_SCHEMA</a>, <a class="reference internal" href="#REQ_REPORT_VARIANT" title="UC_REPORTS">REQ_REPORT_VARIANT</a>, <a class="reference internal" href="#REQ_REPORT_VARIANT_AGGREGATED" title="UC_REPORTS">REQ_REPORT_VARIANT_AGGREGATED</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The team has to show what it built and how well it is verified, for each product and for the product line as a whole. It wants the documentation and the verification results produced by the pipeline, not written by hand.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="report-of-a-variant">
+<h2>Report of a variant</h2>
+<div class="need_container docutils container" id="SNCB-8a2709a4">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_VARIANT">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Report of a variant</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_REPORT_VARIANT" title="REQ_REPORT_VARIANT">REQ_REPORT_VARIANT</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_VARIANT">UC_REPORTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A report is built for each variant on every platform that is relevant for the variant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Which platforms are relevant is decided for each variant, by what the variant is used for: the product, integration tests, simulations.</p>
+</section>
+<section id="documentation-of-the-components">
+<h2>Documentation of the components</h2>
+<div class="need_container docutils container" id="SNCB-f08d70a5">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_COMPONENT_DOCUMENTATION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Documentation of the components</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_REPORT_COMPONENT_DOCUMENTATION" title="REQ_REPORT_COMPONENT_DOCUMENTATION">REQ_REPORT_COMPONENT_DOCUMENTATION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_COMPONENT_DOCUMENTATION">UC_REPORTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The report of a variant contains the documentation of each component of the variant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The documentation of a product is put together from the documentation of its parts, in the same way as its code.</p>
+</section>
+<section id="report-configured-by-the-feature-selection">
+<h2>Report configured by the feature selection</h2>
+<div class="need_container docutils container" id="SNCB-5f540783">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_FEATURE_CONFIGURATION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Report configured by the feature selection</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_REPORT_FEATURE_CONFIGURATION" title="REQ_REPORT_FEATURE_CONFIGURATION">REQ_REPORT_FEATURE_CONFIGURATION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_FEATURE_CONFIGURATION">UC_REPORTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The report of a variant shows only the parts that are relevant for the feature selection of the variant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The report describes the variant as it is built, without the parts the variant does not have.</p>
+</section>
+<section id="artifacts-for-the-report">
+<h2>Artifacts for the report</h2>
+<div class="need_container docutils container" id="SNCB-88694e25">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_ARTIFACTS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Artifacts for the report</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_REPORT_ARTIFACTS" title="REQ_REPORT_ARTIFACTS">REQ_REPORT_ARTIFACTS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_ARTIFACTS">UC_REPORTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A pipeline step can register artifacts that are relevant for the report, such as test results, coverage and traceability data.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The report is put together from what the steps of the pipeline produce, so a new kind of result needs no change to the report build.</p>
+</section>
+<section id="traceable-elements">
+<h2>Traceable elements</h2>
+<div class="need_container docutils container" id="SNCB-976a74ac">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_TRACE_ELEMENTS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Traceable elements</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_REPORT_TRACE_ELEMENTS" title="REQ_REPORT_TRACE_ELEMENTS">REQ_REPORT_TRACE_ELEMENTS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_TRACE_ELEMENTS">UC_REPORTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can define elements of different types, each with an ID, and links between them. The report shows the elements and their links.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A reader follows the links from one element to the elements related to it.</p>
+</section>
+<section id="trace-schema">
+<h2>Trace schema</h2>
+<div class="need_container docutils container" id="SNCB-16e2db5a">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_TRACE_SCHEMA">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Trace schema</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_REPORT_TRACE_SCHEMA" title="REQ_REPORT_TRACE_SCHEMA">REQ_REPORT_TRACE_SCHEMA</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_TRACE_SCHEMA">UC_REPORTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can define a schema for the links between the element types. The report build validates the elements against the schema and reports missing links.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A gap in the traceability is found by the build, not by a reader.</p>
+</section>
+<section id="aggregated-report-of-a-variant">
+<h2>Aggregated report of a variant</h2>
+<div class="need_container docutils container" id="SNCB-15030482">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_VARIANT_AGGREGATED">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Aggregated report of a variant</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_REPORT_VARIANT_AGGREGATED" title="REQ_REPORT_VARIANT_AGGREGATED">REQ_REPORT_VARIANT_AGGREGATED</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_VARIANT_AGGREGATED">UC_REPORTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>One aggregated report for a variant contains the information from all platforms the variant was built for.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Some requirements are tested on one platform and others on another, so the report of one platform shows only a part of the traceability. Only the aggregated report shows the full picture for the variant.</p>
+</section>
+<section id="report-of-the-product-line">
+<h2>Report of the product line</h2>
+<div class="need_container docutils container" id="SNCB-ee1aa2c4">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_PRODUCT_LINE">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Report of the product line</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_REPORT_PRODUCT_LINE" title="REQ_REPORT_PRODUCT_LINE">REQ_REPORT_PRODUCT_LINE</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_PRODUCT_LINE">UC_REPORTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>One report for the product line links the report of every built variant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A reader starts from the product line and reaches each product.</p>
+</section>
+<section id="pages-of-the-project">
+<h2>Pages of the project</h2>
+<div class="need_container docutils container" id="SNCB-19086c2f">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_PROJECT_PAGES">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Pages of the project</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_REPORT_PROJECT_PAGES" title="REQ_REPORT_PROJECT_PAGES">REQ_REPORT_PROJECT_PAGES</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_PROJECT_PAGES">UC_REPORTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A project can add pages of its own to the reports.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A project documents what belongs to the product line as a whole, next to what is generated.</p>
+</section>
+</section>
+
+
+    <table class="title" aria-label="Title block">
+      <tr><th colspan="2">Title</th></tr>
+      <tr><td colspan="2" class="big">yanga-project</td></tr>
+      <tr><th>Dwg no.</th><th>Kind</th></tr>
+      <tr><td>YP-003</td><td>An SPLE platform</td></tr>
+      <tr><th>Sheet</th><th>Name</th></tr>
+      <tr><td>3 / 4</td><td>SPLE Platform</td></tr>
+      <tr><th>Scale</th><th>Projection</th></tr>
+      <tr><td>1 : n variants</td><td><img src="../../_static/logo.svg" alt="First-angle projection"></td></tr>
+      <tr><th>Drawn</th><th>Date</th></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+    </table>
+  </div>
+  </div>
+</main>
+<script>
+  // Show the search words of a result page in the search box. Runs before sphinx_highlight.js removes them from the address.
+  const highlight = new URLSearchParams(window.location.search).get("highlight");
+  if (highlight) document.querySelector(".find input").value = highlight;
+</script>
+</body>
+</html>

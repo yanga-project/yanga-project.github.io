@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-content_root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a variant for a platform with one command · yanga-project</title>
+<link rel="icon" href="../../_static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
+<script src="../../_static/jquery.js?v=5d32c60e"></script>
+<script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+<script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+<script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+</head>
+<body>
+<main class="sheet entry">
+  <div class="zones top"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones under"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones left"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="zones right"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <nav class="index" aria-label="Sheets">
+    <a class="home" href="../../index.html"><img src="../../_static/logo.svg" alt="">yanga-project</a>
+    <a href="../../index.html"><span class="no">1</span>Overview</a>
+    <a href="../../process/index.html"><span class="no">2</span>SPLE Process</a>
+    <a class="current" href="../index.html"><span class="no">3</span>SPLE Platform</a>
+    <a href="../../logbook.html"><span class="no">4</span>Logbook</a>
+    <form class="find" action="../../search.html" method="get">
+      <input type="search" name="q" placeholder="Find" aria-label="Search the site">
+    </form>
+    <a class="gh" href="https://github.com/yanga-project">GitHub</a>
+  </nav>
+  <div class="with-chapters">
+  <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../use-cases.html">Use cases</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="feature-model.html">Capture what the products have in common and where they differ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="components.html">Split the functionality into components that the variants share</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Build a variant for a platform with one command</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing.html">Test the components and the variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform.html">Design a platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform-features.html">Keep the platform features apart from the product features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="new-platform.html">Build the existing variants for a new platform without changing them</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reports.html">Get documentation and reports for every product and platform</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../building-blocks.html">Building blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../runtime-view.html">Runtime view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deployment-view.html">Deployment view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/index.html">Decision records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul></details></nav>
+  <script>
+    // On a narrow screen the chapters are a menu: closed until the reader opens it, closed again by a click outside or Escape.
+    {
+      const chapters = document.querySelector(".chapters details");
+      const narrow = window.matchMedia("(max-width: 760px)");
+      const fold = () => { chapters.open = !narrow.matches; };
+      fold();
+      narrow.addEventListener("change", fold);
+      document.addEventListener("click", (event) => { if (narrow.matches && !chapters.contains(event.target)) chapters.open = false; });
+      document.addEventListener("keydown", (event) => { if (narrow.matches && event.key === "Escape") chapters.open = false; });
+    }
+  </script>
+  <div class="page" role="main">
+  
+  <section id="build-a-variant-for-a-platform-with-one-command">
+<h1>Build a variant for a platform with one command</h1>
+<div class="need_container docutils container" id="SNCB-d255016b">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_uc docutils align-default" id="UC_BUILD_VARIANT">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Use case</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Build a variant for a platform with one command</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#UC_BUILD_VARIANT" title="UC_BUILD_VARIANT">UC_BUILD_VARIANT</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">is satisfied by: <span class="satisfies"><span><a class="reference internal" href="#REQ_BUILD_INFORMATION" title="UC_BUILD_VARIANT">REQ_BUILD_INFORMATION</a>, <a class="reference internal" href="#REQ_BUILD_ONE_COMMAND" title="UC_BUILD_VARIANT">REQ_BUILD_ONE_COMMAND</a>, <a class="reference internal" href="#REQ_BUILD_OUTPUT" title="UC_BUILD_VARIANT">REQ_BUILD_OUTPUT</a>, <a class="reference internal" href="#REQ_BUILD_SAME_COMMAND" title="UC_BUILD_VARIANT">REQ_BUILD_SAME_COMMAND</a>, <a class="reference internal" href="#REQ_BUILD_TYPE" title="UC_BUILD_VARIANT">REQ_BUILD_TYPE</a>, <a class="reference internal" href="#REQ_BUILD_UNKNOWN_SELECTION" title="UC_BUILD_VARIANT">REQ_BUILD_UNKNOWN_SELECTION</a>, <a class="reference internal" href="#REQ_BUILD_USER_SELECTION" title="UC_BUILD_VARIANT">REQ_BUILD_USER_SELECTION</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user wants to build one variant for one platform, on a developer machine or in continuous integration. The user selects what to build: the variant, the platform and the build target. The pipeline then runs for that selection.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="user-selection">
+<h2>User selection</h2>
+<div class="need_container docutils container" id="SNCB-59d54535">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_USER_SELECTION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">User selection</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_BUILD_USER_SELECTION" title="REQ_BUILD_USER_SELECTION">REQ_BUILD_USER_SELECTION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_USER_SELECTION">UC_BUILD_VARIANT</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can select a variant, a platform and a build target. This user selection defines the scope of the pipeline run.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each of the three is chosen from what the product line defines.</p>
+</section>
+<section id="build-type">
+<h2>Build type</h2>
+<div class="need_container docutils container" id="SNCB-3578f379">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_TYPE">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Build type</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_BUILD_TYPE" title="REQ_BUILD_TYPE">REQ_BUILD_TYPE</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_TYPE">UC_BUILD_VARIANT</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user can select a build type that the selected platform allows.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A build type is a named set of build options. The definition of a platform lists the build types that are available for it.</p>
+</section>
+<section id="one-command">
+<h2>One command</h2>
+<div class="need_container docutils container" id="SNCB-c20cdacf">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_ONE_COMMAND">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">One command</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_BUILD_ONE_COMMAND" title="REQ_BUILD_ONE_COMMAND">REQ_BUILD_ONE_COMMAND</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_ONE_COMMAND">UC_BUILD_VARIANT</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>One command builds the selected scope, starting from a fresh checkout of the project.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The command installs what is missing before it builds. A developer machine and continuous integration run the same command.</p>
+</section>
+<section id="command-independent-of-the-build-system">
+<h2>Command independent of the build system</h2>
+<div class="need_container docutils container" id="SNCB-cf0052e2">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_SAME_COMMAND">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Command independent of the build system</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_BUILD_SAME_COMMAND" title="REQ_BUILD_SAME_COMMAND">REQ_BUILD_SAME_COMMAND</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_SAME_COMMAND">UC_BUILD_VARIANT</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The command that builds a variant is the same for every platform, whichever build system the platform uses.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The build system is the tool that compiles and links, and each platform names the one it uses in its definition. A user builds for a platform without learning its build system.</p>
+</section>
+<section id="separate-build-output">
+<h2>Separate build output</h2>
+<div class="need_container docutils container" id="SNCB-825b5633">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_OUTPUT">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Separate build output</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_BUILD_OUTPUT" title="REQ_BUILD_OUTPUT">REQ_BUILD_OUTPUT</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_OUTPUT">UC_BUILD_VARIANT</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The build output of each combination of variant, platform and build type is kept apart.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A change of the selection neither overwrites nor mixes the output of an earlier pipeline run.</p>
+</section>
+<section id="unknown-variant-or-platform">
+<h2>Unknown variant or platform</h2>
+<div class="need_container docutils container" id="SNCB-8cb767f3">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_UNKNOWN_SELECTION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Unknown variant or platform</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_BUILD_UNKNOWN_SELECTION" title="REQ_BUILD_UNKNOWN_SELECTION">REQ_BUILD_UNKNOWN_SELECTION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_UNKNOWN_SELECTION">UC_BUILD_VARIANT</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>A user selection that names a variant or a platform the product line does not define is rejected before the pipeline runs, with the unknown name in the message.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A wrong user selection is reported before the pipeline runs, not as a failure of one of its steps.</p>
+</section>
+<section id="information-for-other-tools">
+<h2>Information for other tools</h2>
+<div class="need_container docutils container" id="SNCB-cffe352d">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_INFORMATION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Requirement</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Information for other tools</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#REQ_BUILD_INFORMATION" title="REQ_BUILD_INFORMATION">REQ_BUILD_INFORMATION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_INFORMATION">UC_BUILD_VARIANT</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The variants, the platforms and the build targets that can be built are available in a machine-readable form.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An IDE or a graphical user interface offers the possible user selections without reading the project files itself.</p>
+</section>
+</section>
+
+
+    <table class="title" aria-label="Title block">
+      <tr><th colspan="2">Title</th></tr>
+      <tr><td colspan="2" class="big">yanga-project</td></tr>
+      <tr><th>Dwg no.</th><th>Kind</th></tr>
+      <tr><td>YP-003</td><td>An SPLE platform</td></tr>
+      <tr><th>Sheet</th><th>Name</th></tr>
+      <tr><td>3 / 4</td><td>SPLE Platform</td></tr>
+      <tr><th>Scale</th><th>Projection</th></tr>
+      <tr><td>1 : n variants</td><td><img src="../../_static/logo.svg" alt="First-angle projection"></td></tr>
+      <tr><th>Drawn</th><th>Date</th></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+    </table>
+  </div>
+  </div>
+</main>
+<script>
+  // Show the search words of a result page in the search box. Runs before sphinx_highlight.js removes them from the address.
+  const highlight = new URLSearchParams(window.location.search).get("highlight");
+  if (highlight) document.querySelector(".find input").value = highlight;
+</script>
+</body>
+</html>
