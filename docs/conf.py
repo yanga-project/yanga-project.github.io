@@ -5,7 +5,15 @@ project = "yanga-project"
 copyright = "2026, Alexandru Maxiniuc"
 author = "Alexandru Maxiniuc"
 
-extensions = ["myst_parser", "sphinx_llms_txt"]
+extensions = ["myst_parser", "sphinx_llms_txt", "sphinx_needs"]
+
+# The SPLE Platform sheet traces requirements to their use case.
+needs_types = [
+    dict(directive="uc", title="Use case", prefix="UC_", color="#C9D6EA", style="node"),
+    dict(directive="req", title="Requirement", prefix="REQ_", color="#DCE8D4", style="node"),
+]
+needs_links = {"satisfies": dict(incoming="is satisfied by", outgoing="satisfies")}
+needs_id_regex = "^[A-Z][A-Z0-9_]+"
 myst_enable_extensions = ["colon_fence", "attrs_block"]
 source_suffix = [".md"]
 exclude_patterns = ["_build", "_theme", "Thumbs.db", ".DS_Store"]
