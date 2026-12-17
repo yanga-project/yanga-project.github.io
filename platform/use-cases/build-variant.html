@@ -6,7 +6,7 @@
 <title>Build a variant for a platform with one command · yanga-project</title>
 <link rel="icon" href="../../_static/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=880f294b" />
 <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
 <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
 <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
@@ -46,6 +46,7 @@
   <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../overview.html">Overview</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../use-cases.html">Use cases</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="definition-files.html">Describe the product line in definition files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="feature-model.html">Capture what the products have in common and where they differ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="components.html">Split the functionality into components that the variants share</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Build a variant for a platform with one command</a></li>
@@ -78,7 +79,7 @@
   
   <section id="build-a-variant-for-a-platform-with-one-command">
 <h1>Build a variant for a platform with one command</h1>
-<div class="need_container docutils container" id="SNCB-d255016b">
+<div class="need_container docutils container" id="SNCB-2ca1eacc">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_uc docutils align-default" id="UC_BUILD_VARIANT">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -100,7 +101,7 @@
 </div>
 <section id="user-selection">
 <h2>User selection</h2>
-<div class="need_container docutils container" id="SNCB-59d54535">
+<div class="need_container docutils container" id="SNCB-7f0e975b">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_USER_SELECTION">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -111,6 +112,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_USER_SELECTION">UC_BUILD_VARIANT</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_PIPELINE" title="REQ_BUILD_USER_SELECTION">ARCH_BB_PIPELINE</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_USER_INTERFACE" title="REQ_BUILD_USER_SELECTION">ARCH_BB_USER_INTERFACE</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -124,7 +126,7 @@
 </section>
 <section id="build-type">
 <h2>Build type</h2>
-<div class="need_container docutils container" id="SNCB-3578f379">
+<div class="need_container docutils container" id="SNCB-8a3d8db4">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_TYPE">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -135,6 +137,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_TYPE">UC_BUILD_VARIANT</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_BUILD_RUNNER" title="REQ_BUILD_TYPE">ARCH_BB_BUILD_RUNNER</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_USER_INTERFACE" title="REQ_BUILD_TYPE">ARCH_BB_USER_INTERFACE</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -148,7 +151,7 @@
 </section>
 <section id="one-command">
 <h2>One command</h2>
-<div class="need_container docutils container" id="SNCB-c20cdacf">
+<div class="need_container docutils container" id="SNCB-e553acbe">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_ONE_COMMAND">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -159,6 +162,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_ONE_COMMAND">UC_BUILD_VARIANT</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_INSTALLERS" title="REQ_BUILD_ONE_COMMAND">ARCH_BB_INSTALLERS</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_PIPELINE" title="REQ_BUILD_ONE_COMMAND">ARCH_BB_PIPELINE</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_USER_INTERFACE" title="REQ_BUILD_ONE_COMMAND">ARCH_BB_USER_INTERFACE</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -172,7 +176,7 @@
 </section>
 <section id="command-independent-of-the-build-system">
 <h2>Command independent of the build system</h2>
-<div class="need_container docutils container" id="SNCB-cf0052e2">
+<div class="need_container docutils container" id="SNCB-63d79e0d">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_SAME_COMMAND">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -183,6 +187,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_SAME_COMMAND">UC_BUILD_VARIANT</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_BUILD_SAME_COMMAND">ARCH_BB_GENERATORS</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_USER_INTERFACE" title="REQ_BUILD_SAME_COMMAND">ARCH_BB_USER_INTERFACE</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -196,7 +201,7 @@
 </section>
 <section id="separate-build-output">
 <h2>Separate build output</h2>
-<div class="need_container docutils container" id="SNCB-825b5633">
+<div class="need_container docutils container" id="SNCB-9f290b3f">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_OUTPUT">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -207,6 +212,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_OUTPUT">UC_BUILD_VARIANT</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_BUILD_RUNNER" title="REQ_BUILD_OUTPUT">ARCH_BB_BUILD_RUNNER</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -220,7 +226,7 @@
 </section>
 <section id="unknown-variant-or-platform">
 <h2>Unknown variant or platform</h2>
-<div class="need_container docutils container" id="SNCB-8cb767f3">
+<div class="need_container docutils container" id="SNCB-ab70c1d8">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_UNKNOWN_SELECTION">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -231,6 +237,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_UNKNOWN_SELECTION">UC_BUILD_VARIANT</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_SPL_MODEL" title="REQ_BUILD_UNKNOWN_SELECTION">ARCH_BB_SPL_MODEL</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -244,7 +251,7 @@
 </section>
 <section id="information-for-other-tools">
 <h2>Information for other tools</h2>
-<div class="need_container docutils container" id="SNCB-cffe352d">
+<div class="need_container docutils container" id="SNCB-41cf84c5">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_BUILD_INFORMATION">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -255,6 +262,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_BUILD_VARIANT" title="REQ_BUILD_INFORMATION">UC_BUILD_VARIANT</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_PROJECT_INFORMATION" title="REQ_BUILD_INFORMATION">ARCH_BB_PROJECT_INFORMATION</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -279,7 +287,7 @@
       <tr><th>Scale</th><th>Projection</th></tr>
       <tr><td>1 : n variants</td><td><img src="../../_static/logo.svg" alt="First-angle projection"></td></tr>
       <tr><th>Drawn</th><th>Date</th></tr>
-      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-17</td></tr>
     </table>
   </div>
   </div>

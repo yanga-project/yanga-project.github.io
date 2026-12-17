@@ -6,7 +6,7 @@
 <title>Build the existing variants for a new platform without changing them · yanga-project</title>
 <link rel="icon" href="../../_static/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=880f294b" />
 <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
 <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
 <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
@@ -46,6 +46,7 @@
   <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../overview.html">Overview</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../use-cases.html">Use cases</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="definition-files.html">Describe the product line in definition files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="feature-model.html">Capture what the products have in common and where they differ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="components.html">Split the functionality into components that the variants share</a></li>
 <li class="toctree-l3"><a class="reference internal" href="build-variant.html">Build a variant for a platform with one command</a></li>
@@ -78,7 +79,7 @@
   
   <section id="build-the-existing-variants-for-a-new-platform-without-changing-them">
 <h1>Build the existing variants for a new platform without changing them</h1>
-<div class="need_container docutils container" id="SNCB-aed16d43">
+<div class="need_container docutils container" id="SNCB-6d72fc43">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_uc docutils align-default" id="UC_NEW_PLATFORM">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -100,7 +101,7 @@
 </div>
 <section id="existing-variants-on-a-new-platform">
 <h2>Existing variants on a new platform</h2>
-<div class="need_container docutils container" id="SNCB-07672550">
+<div class="need_container docutils container" id="SNCB-050542ed">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_NEW_PLATFORM_VARIANTS">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -111,6 +112,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_NEW_PLATFORM" title="REQ_NEW_PLATFORM_VARIANTS">UC_NEW_PLATFORM</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_NEW_PLATFORM_VARIANTS">ARCH_BB_GENERATORS</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_SPL_MODEL" title="REQ_NEW_PLATFORM_VARIANTS">ARCH_BB_SPL_MODEL</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -124,7 +126,7 @@
 </section>
 <section id="another-build-system">
 <h2>Another build system</h2>
-<div class="need_container docutils container" id="SNCB-1e06bf2f">
+<div class="need_container docutils container" id="SNCB-077f03a6">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_NEW_PLATFORM_BUILD_SYSTEM">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -135,6 +137,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_NEW_PLATFORM" title="REQ_NEW_PLATFORM_BUILD_SYSTEM">UC_NEW_PLATFORM</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_NEW_PLATFORM_BUILD_SYSTEM">ARCH_BB_GENERATORS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -148,7 +151,7 @@
 </section>
 <section id="model-without-a-build-system">
 <h2>Model without a build system</h2>
-<div class="need_container docutils container" id="SNCB-8bf7c7a2">
+<div class="need_container docutils container" id="SNCB-8343ae81">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_MODEL_BUILD_SYSTEM_INDEPENDENT">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -159,6 +162,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_NEW_PLATFORM" title="REQ_MODEL_BUILD_SYSTEM_INDEPENDENT">UC_NEW_PLATFORM</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_SPL_MODEL" title="REQ_MODEL_BUILD_SYSTEM_INDEPENDENT">ARCH_BB_SPL_MODEL</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -183,7 +187,7 @@
       <tr><th>Scale</th><th>Projection</th></tr>
       <tr><td>1 : n variants</td><td><img src="../../_static/logo.svg" alt="First-angle projection"></td></tr>
       <tr><th>Drawn</th><th>Date</th></tr>
-      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-17</td></tr>
     </table>
   </div>
   </div>

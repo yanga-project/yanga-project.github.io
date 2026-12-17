@@ -6,7 +6,7 @@
 <title>Design a platform · yanga-project</title>
 <link rel="icon" href="../../_static/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=880f294b" />
 <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
 <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
 <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
@@ -46,6 +46,7 @@
   <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../overview.html">Overview</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../use-cases.html">Use cases</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="definition-files.html">Describe the product line in definition files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="feature-model.html">Capture what the products have in common and where they differ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="components.html">Split the functionality into components that the variants share</a></li>
 <li class="toctree-l3"><a class="reference internal" href="build-variant.html">Build a variant for a platform with one command</a></li>
@@ -78,7 +79,7 @@
   
   <section id="design-a-platform">
 <h1>Design a platform</h1>
-<div class="need_container docutils container" id="SNCB-4fd2cbdc">
+<div class="need_container docutils container" id="SNCB-773b6d2b">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_uc docutils align-default" id="UC_PLATFORM">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -100,7 +101,7 @@
 </div>
 <section id="platform-definition">
 <h2>Platform definition</h2>
-<div class="need_container docutils container" id="SNCB-51ed74a0">
+<div class="need_container docutils container" id="SNCB-22dde0c6">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_PLATFORM_DEFINITION">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -111,6 +112,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_PLATFORM" title="REQ_PLATFORM_DEFINITION">UC_PLATFORM</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_SPL_MODEL" title="REQ_PLATFORM_DEFINITION">ARCH_BB_SPL_MODEL</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -124,7 +126,7 @@
 </section>
 <section id="components-of-a-platform">
 <h2>Components of a platform</h2>
-<div class="need_container docutils container" id="SNCB-f5dbf76d">
+<div class="need_container docutils container" id="SNCB-77a7c8f3">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_PLATFORM_COMPONENTS">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -135,6 +137,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_PLATFORM" title="REQ_PLATFORM_COMPONENTS">UC_PLATFORM</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_SPL_MODEL" title="REQ_PLATFORM_COMPONENTS">ARCH_BB_SPL_MODEL</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -148,7 +151,7 @@
 </section>
 <section id="tools-of-a-platform">
 <h2>Tools of a platform</h2>
-<div class="need_container docutils container" id="SNCB-9cba916c">
+<div class="need_container docutils container" id="SNCB-c63b9153">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_PLATFORM_TOOLS">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -159,6 +162,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_PLATFORM" title="REQ_PLATFORM_TOOLS">UC_PLATFORM</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_INSTALLERS" title="REQ_PLATFORM_TOOLS">ARCH_BB_INSTALLERS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -172,7 +176,7 @@
 </section>
 <section id="build-of-a-platform">
 <h2>Build of a platform</h2>
-<div class="need_container docutils container" id="SNCB-eed50c6b">
+<div class="need_container docutils container" id="SNCB-6f917915">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_PLATFORM_BUILD">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -183,6 +187,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_PLATFORM" title="REQ_PLATFORM_BUILD">UC_PLATFORM</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_BUILD_RUNNER" title="REQ_PLATFORM_BUILD">ARCH_BB_BUILD_RUNNER</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_PLATFORM_BUILD">ARCH_BB_GENERATORS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -196,7 +201,7 @@
 </section>
 <section id="pipeline-of-a-platform">
 <h2>Pipeline of a platform</h2>
-<div class="need_container docutils container" id="SNCB-f59a2435">
+<div class="need_container docutils container" id="SNCB-0d5b902b">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_PLATFORM_PIPELINE">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -207,6 +212,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_PLATFORM" title="REQ_PLATFORM_PIPELINE">UC_PLATFORM</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_PIPELINE" title="REQ_PLATFORM_PIPELINE">ARCH_BB_PIPELINE</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -220,7 +226,7 @@
 </section>
 <section id="steps-of-the-project">
 <h2>Steps of the project</h2>
-<div class="need_container docutils container" id="SNCB-4913030a">
+<div class="need_container docutils container" id="SNCB-355eca81">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_PLATFORM_OWN_STEPS">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -231,6 +237,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_PLATFORM" title="REQ_PLATFORM_OWN_STEPS">UC_PLATFORM</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_PIPELINE" title="REQ_PLATFORM_OWN_STEPS">ARCH_BB_PIPELINE</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -244,7 +251,7 @@
 </section>
 <section id="components-and-configuration-of-a-variant-for-one-platform">
 <h2>Components and configuration of a variant for one platform</h2>
-<div class="need_container docutils container" id="SNCB-106d9b3f">
+<div class="need_container docutils container" id="SNCB-f695fdc5">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_VARIANT_PLATFORM_ADDITIONS">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -255,6 +262,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_PLATFORM" title="REQ_VARIANT_PLATFORM_ADDITIONS">UC_PLATFORM</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_FEATURE_CONFIGURATION" title="REQ_VARIANT_PLATFORM_ADDITIONS">ARCH_BB_FEATURE_CONFIGURATION</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_SPL_MODEL" title="REQ_VARIANT_PLATFORM_ADDITIONS">ARCH_BB_SPL_MODEL</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -279,7 +287,7 @@
       <tr><th>Scale</th><th>Projection</th></tr>
       <tr><td>1 : n variants</td><td><img src="../../_static/logo.svg" alt="First-angle projection"></td></tr>
       <tr><th>Drawn</th><th>Date</th></tr>
-      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-17</td></tr>
     </table>
   </div>
   </div>

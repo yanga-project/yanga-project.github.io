@@ -6,7 +6,7 @@
 <title>Building blocks · yanga-project</title>
 <link rel="icon" href="../_static/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
-<link rel="stylesheet" type="text/css" href="../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../_static/sheet.css?v=880f294b" />
 <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
 <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
 <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
@@ -23,6 +23,364 @@
 <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
 <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
 <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+<script type="module">import mermaid from "../_static/mermaid/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "sequence": {"useMaxWidth": false, "wrap": true}},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "sequence": {"useMaxWidth": false, "wrap": true}},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
 </head>
 <body>
 <main class="sheet entry">
@@ -46,7 +404,20 @@
   <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="overview.html">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="use-cases.html">Use cases</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Building blocks</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Building blocks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parser">Parser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spl-model">SPL model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#feature-configuration">Feature configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pipeline">Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installers">Installers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-system-generators">Build system generators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-runner">Build runner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reports">Reports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#project-information">Project information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#user-interface">User interface</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="runtime-view.html">Runtime view</a></li>
 <li class="toctree-l2"><a class="reference internal" href="deployment-view.html">Deployment view</a></li>
 <li class="toctree-l2"><a class="reference internal" href="decisions/index.html">Decision records</a></li>
@@ -68,7 +439,641 @@
   
   <section id="building-blocks">
 <h1>Building blocks</h1>
-<p>Placeholder.</p>
+<p>A building block is one functional part of the SPLE platform. Each block has one responsibility. Together, the blocks fulfil the requirements of the use cases. Each block below lists the requirements it realises and its interfaces. A block whose responsibility hides inner parts also has an “Inside” chapter: its inner blocks, how they depend on each other, and why it is split this way. The other blocks stay closed.</p>
+<section id="overview">
+<h2>Overview</h2>
+<pre  class="mermaid">
+        flowchart LR
+    UI[User&lt;br&gt;interface] --&gt; Parser
+    UI --&gt; Pipeline
+    UI --&gt; SM[SPL model]
+    Parser --&gt; SM
+    Pipeline --&gt; SM
+    Pipeline --&gt; Installers
+    Pipeline --&gt; FC[Feature&lt;br&gt;configuration]
+    Pipeline --&gt; BSG[Build system&lt;br&gt;generators]
+    Pipeline --&gt; BR[Build&lt;br&gt;runner]
+    Pipeline --&gt; Reports
+    BR --&gt; Reports
+    FC --&gt; SM
+    BSG --&gt; SM
+    Reports --&gt; SM
+    UI --&gt; PI[Project&lt;br&gt;information]
+    UI --&gt; FC
+    PI --&gt; SM
+    </pre><p>An arrow points from a block to a block it uses.</p>
+<p>Why these blocks:</p>
+<ul class="simple">
+<li><p>The Parser reads the files and the SPL model holds what they describe, so the model does not depend on the format of the files.</p></li>
+<li><p>The Feature configuration is a block of its own, because features have their own models, selections and editor, apart from the variants and components.</p></li>
+<li><p>The Pipeline only runs steps in order. Installers, Feature configuration, Build system generators, Build runner and Reports are steps, so a platform can replace or add steps without changing the Pipeline.</p></li>
+<li><p>The User interface only takes the user selection. The command line and the graphical user interface therefore start the same blocks.</p></li>
+<li><p>Project information is a block of its own, because an IDE needs the variants and platforms without running a build.</p></li>
+</ul>
+<p>The blocks are functional parts of the platform. Where their code lives is left out.</p>
+</section>
+<section id="parser">
+<h2>Parser</h2>
+<div class="need_container docutils container" id="SNCB-ac7d0d86">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_arch docutils align-default" id="ARCH_BB_PARSER">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Building block</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Parser</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#ARCH_BB_PARSER" title="ARCH_BB_PARSER">ARCH_BB_PARSER</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">realises: <span class="realises"><span><a class="reference internal" href="use-cases/components.html#REQ_COMPONENT_DEFINITION_FILES" title="ARCH_BB_PARSER">REQ_COMPONENT_DEFINITION_FILES</a>, <a class="reference internal" href="use-cases/definition-files.html#REQ_DEFINITION_FILES_EXCLUDE" title="ARCH_BB_PARSER">REQ_DEFINITION_FILES_EXCLUDE</a>, <a class="reference internal" href="use-cases/definition-files.html#REQ_DEFINITION_FILES_LOCATION" title="ARCH_BB_PARSER">REQ_DEFINITION_FILES_LOCATION</a>, <a class="reference internal" href="use-cases/definition-files.html#REQ_DEFINITION_FILES_NAME" title="ARCH_BB_PARSER">REQ_DEFINITION_FILES_NAME</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>Finds the definition files of the product line in the project folder, reads them and reports a file that does not fit the format.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="interfaces">
+<h3>Interfaces</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>With</p></th>
+<th class="head"><p>Gets from it</p></th>
+<th class="head"><p>Gives to it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>User interface</p></td>
+<td><p>The project folder and its search settings</p></td>
+<td><p>The error position in a file that does not fit the format</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPL model</p></td>
+<td><p>-</p></td>
+<td><p>The variants, platforms and components</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="spl-model">
+<h2>SPL model</h2>
+<div class="need_container docutils container" id="SNCB-a91b5b3e">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_arch docutils align-default" id="ARCH_BB_SPL_MODEL">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Building block</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">SPL model</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#ARCH_BB_SPL_MODEL" title="ARCH_BB_SPL_MODEL">ARCH_BB_SPL_MODEL</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">realises: <span class="realises"><span><a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_UNKNOWN_SELECTION" title="ARCH_BB_SPL_MODEL">REQ_BUILD_UNKNOWN_SELECTION</a>, <a class="reference internal" href="use-cases/components.html#REQ_COMPONENT_ALIAS" title="ARCH_BB_SPL_MODEL">REQ_COMPONENT_ALIAS</a>, <a class="reference internal" href="use-cases/components.html#REQ_COMPONENT_DEFINITION" title="ARCH_BB_SPL_MODEL">REQ_COMPONENT_DEFINITION</a>, <a class="reference internal" href="use-cases/components.html#REQ_COMPONENT_DEPENDENCIES" title="ARCH_BB_SPL_MODEL">REQ_COMPONENT_DEPENDENCIES</a>, <a class="reference internal" href="use-cases/components.html#REQ_COMPONENT_GROUPS" title="ARCH_BB_SPL_MODEL">REQ_COMPONENT_GROUPS</a>, <a class="reference internal" href="use-cases/new-platform.html#REQ_MODEL_BUILD_SYSTEM_INDEPENDENT" title="ARCH_BB_SPL_MODEL">REQ_MODEL_BUILD_SYSTEM_INDEPENDENT</a>, <a class="reference internal" href="use-cases/new-platform.html#REQ_NEW_PLATFORM_VARIANTS" title="ARCH_BB_SPL_MODEL">REQ_NEW_PLATFORM_VARIANTS</a>, <a class="reference internal" href="use-cases/platform.html#REQ_PLATFORM_COMPONENTS" title="ARCH_BB_SPL_MODEL">REQ_PLATFORM_COMPONENTS</a>, <a class="reference internal" href="use-cases/platform.html#REQ_PLATFORM_DEFINITION" title="ARCH_BB_SPL_MODEL">REQ_PLATFORM_DEFINITION</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_INTEGRATION" title="ARCH_BB_SPL_MODEL">REQ_TEST_INTEGRATION</a>, <a class="reference internal" href="use-cases/components.html#REQ_VARIANT_COMPONENTS" title="ARCH_BB_SPL_MODEL">REQ_VARIANT_COMPONENTS</a>, <a class="reference internal" href="use-cases/platform.html#REQ_VARIANT_PLATFORM_ADDITIONS" title="ARCH_BB_SPL_MODEL">REQ_VARIANT_PLATFORM_ADDITIONS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The variants, platforms and components of the product line in memory, with the components of each variant resolved (groups, aliases, dependencies, platform components). It rejects a user selection that names an unknown variant or platform.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id1">
+<h3>Interfaces</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>With</p></th>
+<th class="head"><p>Gets from it</p></th>
+<th class="head"><p>Gives to it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Parser</p></td>
+<td><p>The variants, platforms and components</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>User interface</p></td>
+<td><p>The user selection to check</p></td>
+<td><p>An unknown variant or platform, by name</p></td>
+</tr>
+<tr class="row-even"><td><p>Pipeline</p></td>
+<td><p>-</p></td>
+<td><p>The steps of the platform, and its tools and external repositories</p></td>
+</tr>
+<tr class="row-odd"><td><p>Feature configuration</p></td>
+<td><p>-</p></td>
+<td><p>The variant with its components and the files they name</p></td>
+</tr>
+<tr class="row-even"><td><p>Build system generators</p></td>
+<td><p>-</p></td>
+<td><p>The components of the variant on this platform, with their sources, tests and include folders</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reports</p></td>
+<td><p>-</p></td>
+<td><p>The components of the variant</p></td>
+</tr>
+<tr class="row-even"><td><p>Project information</p></td>
+<td><p>-</p></td>
+<td><p>The variants, platforms and build targets</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="feature-configuration">
+<h2>Feature configuration</h2>
+<div class="need_container docutils container" id="SNCB-b0686571">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_arch docutils align-default" id="ARCH_BB_FEATURE_CONFIGURATION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Building block</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Feature configuration</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#ARCH_BB_FEATURE_CONFIGURATION" title="ARCH_BB_FEATURE_CONFIGURATION">ARCH_BB_FEATURE_CONFIGURATION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">realises: <span class="realises"><span><a class="reference internal" href="use-cases/components.html#REQ_COMPONENT_FEATURE_CONFIGURATION" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_COMPONENT_FEATURE_CONFIGURATION</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_COMPARE" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_COMPARE</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_DEFAULTS" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_DEFAULTS</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_DEPENDENCIES" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_DEPENDENCIES</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_EDITOR" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_EDITOR</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_EXPORT" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_EXPORT</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_PARAMETER" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_PARAMETER</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_REPORT" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_REPORT</a>, <a class="reference internal" href="use-cases/platform-features.html#REQ_FEATURE_SCOPE_EDIT" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_SCOPE_EDIT</a>, <a class="reference internal" href="use-cases/platform-features.html#REQ_FEATURE_SCOPE_INDEPENDENT" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_SCOPE_INDEPENDENT</a>, <a class="reference internal" href="use-cases/platform-features.html#REQ_FEATURE_SCOPE_MODELS" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_SCOPE_MODELS</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_SELECTION_FILE" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_SELECTION_FILE</a>, <a class="reference internal" href="use-cases/platform-features.html#REQ_FEATURE_SELECTION_ONE_MODEL" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_SELECTION_ONE_MODEL</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_TEXT_FORMAT" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_TEXT_FORMAT</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_TOGGLE" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_FEATURE_TOGGLE</a>, <a class="reference internal" href="use-cases/platform-features.html#REQ_PLATFORM_FEATURE_MODEL" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_PLATFORM_FEATURE_MODEL</a>, <a class="reference internal" href="use-cases/platform-features.html#REQ_PLATFORM_FEATURE_SELECTION" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_PLATFORM_FEATURE_SELECTION</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_FEATURE_CONFIGURATION" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_REPORT_FEATURE_CONFIGURATION</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_VARIANT_CONFIGURATION" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_TEST_VARIANT_CONFIGURATION</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_VARIANT_FEATURE_SELECTION" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_VARIANT_FEATURE_SELECTION</a>, <a class="reference internal" href="use-cases/platform.html#REQ_VARIANT_PLATFORM_ADDITIONS" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_VARIANT_PLATFORM_ADDITIONS</a>, <a class="reference internal" href="use-cases/platform-features.html#REQ_VARIANT_PLATFORM_FEATURE_SELECTION" title="ARCH_BB_FEATURE_CONFIGURATION">REQ_VARIANT_PLATFORM_FEATURE_SELECTION</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>Reads the feature models and the feature selection of a variant and a platform, checks the dependencies, and generates the files that give the selection to the build, the code and the reports. It also opens the editor and compares two selections.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id2">
+<h3>Interfaces</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>With</p></th>
+<th class="head"><p>Gets from it</p></th>
+<th class="head"><p>Gives to it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pipeline</p></td>
+<td><p>Generate the feature configuration, hand the selection to a platform that configures itself, or open the editor</p></td>
+<td><p>A header file for the code, and data and a document for the report, or the selection in the format of the platform</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPL model</p></td>
+<td><p>The variant with its components and the files they name</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>User interface</p></td>
+<td><p>Two selections to compare</p></td>
+<td><p>The differences between the two selections</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="inside">
+<h3>Inside</h3>
+<pre  class="mermaid">
+        flowchart LR
+    Pipeline --&gt; Gen
+    Pipeline --&gt; Hand
+    Pipeline --&gt; Edit
+    UI[User&lt;br&gt;interface] --&gt; Cmp
+    subgraph FC[Feature configuration]
+        Gen[Configuration&lt;br&gt;generator] --&gt; Find[Model and&lt;br&gt;selection finder]
+        Gen --&gt; Check[Selection&lt;br&gt;checker]
+        Hand[Platform selection&lt;br&gt;hand-over] --&gt; Find
+        Edit[Editor&lt;br&gt;launcher] --&gt; Find
+        Cmp[Selection&lt;br&gt;compare] --&gt; Find
+        Cmp --&gt; Check
+    end
+    Find --&gt; SM[SPL model]
+    </pre><p>Why this split:</p>
+<ul class="simple">
+<li><p>Finding the files is apart from using them, so the generator, the editor and the compare all find the feature model and the selection of a variant the same way.</p></li>
+<li><p>The check of a selection is apart from the generation, so every user of a selection gets the same defaults and the same dependency check.</p></li>
+<li><p>A platform with its own configuration system gets the selection handed over instead of a generated header.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Inner block</p></th>
+<th class="head"><p>Responsibility</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Model and selection finder</p></td>
+<td><p>Finds the feature model of the product, of a platform, and the selection file of the variant</p></td>
+</tr>
+<tr class="row-odd"><td><p>Selection checker</p></td>
+<td><p>Fills in the defaults and checks the dependencies of a selection against its feature model</p></td>
+</tr>
+<tr class="row-even"><td><p>Configuration generator</p></td>
+<td><p>Writes the header file for the code, and the data and the page for the report</p></td>
+</tr>
+<tr class="row-odd"><td><p>Platform selection hand-over</p></td>
+<td><p>Gives the selection to a platform that configures itself, as a fragment of its own format</p></td>
+</tr>
+<tr class="row-even"><td><p>Editor launcher</p></td>
+<td><p>Opens the editor on the feature model of a variant and saves the selection</p></td>
+</tr>
+<tr class="row-odd"><td><p>Selection compare</p></td>
+<td><p>Shows two selections, or the selections of all variants, side by side with their differences</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="pipeline">
+<h2>Pipeline</h2>
+<div class="need_container docutils container" id="SNCB-bd5edb2d">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_arch docutils align-default" id="ARCH_BB_PIPELINE">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Building block</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Pipeline</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#ARCH_BB_PIPELINE" title="ARCH_BB_PIPELINE">ARCH_BB_PIPELINE</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">realises: <span class="realises"><span><a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_ONE_COMMAND" title="ARCH_BB_PIPELINE">REQ_BUILD_ONE_COMMAND</a>, <a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_USER_SELECTION" title="ARCH_BB_PIPELINE">REQ_BUILD_USER_SELECTION</a>, <a class="reference internal" href="use-cases/platform.html#REQ_PLATFORM_OWN_STEPS" title="ARCH_BB_PIPELINE">REQ_PLATFORM_OWN_STEPS</a>, <a class="reference internal" href="use-cases/platform.html#REQ_PLATFORM_PIPELINE" title="ARCH_BB_PIPELINE">REQ_PLATFORM_PIPELINE</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_ARTIFACTS" title="ARCH_BB_PIPELINE">REQ_REPORT_ARTIFACTS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>Runs the steps a platform defines, in order, for one user selection. It loads each step by name, so a platform can bring its own steps, and it hands the results of one step to the next.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id3">
+<h3>Interfaces</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>With</p></th>
+<th class="head"><p>Gets from it</p></th>
+<th class="head"><p>Gives to it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>User interface</p></td>
+<td><p>The user selection to run</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPL model</p></td>
+<td><p>The steps of the platform, and its tools and external repositories</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>Installers</p></td>
+<td><p>The folder of each fetched repository</p></td>
+<td><p>The tools and the external repositories of the platform</p></td>
+</tr>
+<tr class="row-odd"><td><p>Feature configuration</p></td>
+<td><p>A header file for the code, and data and a document for the report, or the selection in the format of the platform</p></td>
+<td><p>Generate the feature configuration, hand the selection to a platform that configures itself, or open the editor</p></td>
+</tr>
+<tr class="row-even"><td><p>Build system generators</p></td>
+<td><p>The generated build, and the files each component build makes for the report</p></td>
+<td><p>The order to generate, with the feature configuration</p></td>
+</tr>
+<tr class="row-odd"><td><p>Build runner</p></td>
+<td><p>-</p></td>
+<td><p>The generated build, the build target and the build type</p></td>
+</tr>
+<tr class="row-even"><td><p>Reports</p></td>
+<td><p>-</p></td>
+<td><p>The files for the report and the feature configuration</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h3>Inside</h3>
+<pre  class="mermaid">
+        flowchart LR
+    UI[User&lt;br&gt;interface] --&gt; Run
+    subgraph P[Pipeline]
+        Run[Step&lt;br&gt;runner] --&gt; Sched[Step&lt;br&gt;scheduler]
+        Sched --&gt; Select[Pipeline&lt;br&gt;selector]
+        Run --&gt; Ctx[Run&lt;br&gt;context]
+        Run --&gt; Reg[Result&lt;br&gt;exchange]
+    end
+    Select --&gt; SM[SPL model]
+    Run --&gt; Steps[Installers, Feature configuration,&lt;br&gt;Build system generators,&lt;br&gt;Build runner, Reports]
+    </pre><p>Why this split:</p>
+<ul class="simple">
+<li><p>Choosing the pipeline, choosing the steps to run and running them are three jobs, so each can change without the others.</p></li>
+<li><p>Steps do not call each other. The step runner gives each step the run context and the results of the steps before it, and puts the results of the step into the result exchange. So a platform can add or replace a step without changing the others.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Inner block</p></th>
+<th class="head"><p>Responsibility</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pipeline selector</p></td>
+<td><p>Takes the pipeline of the platform if it has one, else the pipeline of the project, with its included parts</p></td>
+</tr>
+<tr class="row-odd"><td><p>Step scheduler</p></td>
+<td><p>Decides which steps run: all of them, all up to a named step, or that step alone</p></td>
+</tr>
+<tr class="row-even"><td><p>Run context</p></td>
+<td><p>Holds the user selection, the variant, the platform, the paths and the components of the variant for every step</p></td>
+</tr>
+<tr class="row-odd"><td><p>Step runner</p></td>
+<td><p>Loads each step by its name, runs the steps in order and skips a step whose inputs did not change</p></td>
+</tr>
+<tr class="row-even"><td><p>Result exchange</p></td>
+<td><p>Carries the results of one step to the next: generated files, report files, fetched repositories and components</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="installers">
+<h2>Installers</h2>
+<div class="need_container docutils container" id="SNCB-cdf094fb">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_arch docutils align-default" id="ARCH_BB_INSTALLERS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Building block</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Installers</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#ARCH_BB_INSTALLERS" title="ARCH_BB_INSTALLERS">ARCH_BB_INSTALLERS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">realises: <span class="realises"><span><a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_ONE_COMMAND" title="ARCH_BB_INSTALLERS">REQ_BUILD_ONE_COMMAND</a>, <a class="reference internal" href="use-cases/components.html#REQ_COMPONENT_EXTERNAL" title="ARCH_BB_INSTALLERS">REQ_COMPONENT_EXTERNAL</a>, <a class="reference internal" href="use-cases/platform.html#REQ_PLATFORM_TOOLS" title="ARCH_BB_INSTALLERS">REQ_PLATFORM_TOOLS</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The steps that install the tools of a platform and fetch external components, so one command works on a fresh checkout.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id5">
+<h3>Interfaces</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>With</p></th>
+<th class="head"><p>Gets from it</p></th>
+<th class="head"><p>Gives to it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pipeline</p></td>
+<td><p>The tools and the external repositories of the platform</p></td>
+<td><p>The folder of each fetched repository</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="build-system-generators">
+<h2>Build system generators</h2>
+<div class="need_container docutils container" id="SNCB-8c35af00">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_arch docutils align-default" id="ARCH_BB_GENERATORS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Building block</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Build system generators</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#ARCH_BB_GENERATORS" title="ARCH_BB_GENERATORS">ARCH_BB_GENERATORS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">realises: <span class="realises"><span><a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_SAME_COMMAND" title="ARCH_BB_GENERATORS">REQ_BUILD_SAME_COMMAND</a>, <a class="reference internal" href="use-cases/new-platform.html#REQ_NEW_PLATFORM_BUILD_SYSTEM" title="ARCH_BB_GENERATORS">REQ_NEW_PLATFORM_BUILD_SYSTEM</a>, <a class="reference internal" href="use-cases/new-platform.html#REQ_NEW_PLATFORM_VARIANTS" title="ARCH_BB_GENERATORS">REQ_NEW_PLATFORM_VARIANTS</a>, <a class="reference internal" href="use-cases/platform.html#REQ_PLATFORM_BUILD" title="ARCH_BB_GENERATORS">REQ_PLATFORM_BUILD</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_COMPONENT" title="ARCH_BB_GENERATORS">REQ_TEST_COMPONENT</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_FRAMEWORKS" title="ARCH_BB_GENERATORS">REQ_TEST_FRAMEWORKS</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_INTEGRATION" title="ARCH_BB_GENERATORS">REQ_TEST_INTEGRATION</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_RUN_COMPONENT" title="ARCH_BB_GENERATORS">REQ_TEST_RUN_COMPONENT</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_RUN_VARIANT" title="ARCH_BB_GENERATORS">REQ_TEST_RUN_VARIANT</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_VARIANT" title="ARCH_BB_GENERATORS">REQ_TEST_VARIANT</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_VARIANT_CONFIGURATION" title="ARCH_BB_GENERATORS">REQ_TEST_VARIANT_CONFIGURATION</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>Generate the build of one variant for one platform in the build system the platform names: the product itself, the tests of each component and of the variant, coverage and static analysis.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id6">
+<h3>Interfaces</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>With</p></th>
+<th class="head"><p>Gets from it</p></th>
+<th class="head"><p>Gives to it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pipeline</p></td>
+<td><p>The order to generate, with the feature configuration</p></td>
+<td><p>The generated build, and the files each component build makes for the report</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPL model</p></td>
+<td><p>The components of the variant on this platform, with their sources, tests and include folders</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="build-runner">
+<h2>Build runner</h2>
+<div class="need_container docutils container" id="SNCB-28049a02">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_arch docutils align-default" id="ARCH_BB_BUILD_RUNNER">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Building block</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Build runner</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#ARCH_BB_BUILD_RUNNER" title="ARCH_BB_BUILD_RUNNER">ARCH_BB_BUILD_RUNNER</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">realises: <span class="realises"><span><a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_OUTPUT" title="ARCH_BB_BUILD_RUNNER">REQ_BUILD_OUTPUT</a>, <a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_TYPE" title="ARCH_BB_BUILD_RUNNER">REQ_BUILD_TYPE</a>, <a class="reference internal" href="use-cases/platform.html#REQ_PLATFORM_BUILD" title="ARCH_BB_BUILD_RUNNER">REQ_PLATFORM_BUILD</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_RUN_COMPONENT" title="ARCH_BB_BUILD_RUNNER">REQ_TEST_RUN_COMPONENT</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_RUN_VARIANT" title="ARCH_BB_BUILD_RUNNER">REQ_TEST_RUN_VARIANT</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The steps that configure and run the generated build for the selected build target and build type, and keep the output of each combination apart.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id7">
+<h3>Interfaces</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>With</p></th>
+<th class="head"><p>Gets from it</p></th>
+<th class="head"><p>Gives to it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pipeline</p></td>
+<td><p>The generated build, the build target and the build type</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Build folder</p></td>
+<td><p>-</p></td>
+<td><p>The build output, test results and coverage, in the folder of this combination</p></td>
+</tr>
+<tr class="row-even"><td><p>Reports</p></td>
+<td><p>-</p></td>
+<td><p>The test results and coverage, and the start of the report build</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="reports">
+<h2>Reports</h2>
+<div class="need_container docutils container" id="SNCB-e45396d4">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_arch docutils align-default" id="ARCH_BB_REPORTS">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Building block</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Reports</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#ARCH_BB_REPORTS" title="ARCH_BB_REPORTS">ARCH_BB_REPORTS</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">realises: <span class="realises"><span><a class="reference internal" href="use-cases/components.html#REQ_COMPONENT_REPORT" title="ARCH_BB_REPORTS">REQ_COMPONENT_REPORT</a>, <a class="reference internal" href="use-cases/feature-model.html#REQ_FEATURE_REPORT" title="ARCH_BB_REPORTS">REQ_FEATURE_REPORT</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_ARTIFACTS" title="ARCH_BB_REPORTS">REQ_REPORT_ARTIFACTS</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_COMPONENT_DOCUMENTATION" title="ARCH_BB_REPORTS">REQ_REPORT_COMPONENT_DOCUMENTATION</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_FEATURE_CONFIGURATION" title="ARCH_BB_REPORTS">REQ_REPORT_FEATURE_CONFIGURATION</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_PRODUCT_LINE" title="ARCH_BB_REPORTS">REQ_REPORT_PRODUCT_LINE</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_PROJECT_PAGES" title="ARCH_BB_REPORTS">REQ_REPORT_PROJECT_PAGES</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_TRACE_ELEMENTS" title="ARCH_BB_REPORTS">REQ_REPORT_TRACE_ELEMENTS</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_TRACE_SCHEMA" title="ARCH_BB_REPORTS">REQ_REPORT_TRACE_SCHEMA</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_VARIANT" title="ARCH_BB_REPORTS">REQ_REPORT_VARIANT</a>, <a class="reference internal" href="use-cases/reports.html#REQ_REPORT_VARIANT_AGGREGATED" title="ARCH_BB_REPORTS">REQ_REPORT_VARIANT_AGGREGATED</a>, <a class="reference internal" href="use-cases/testing.html#REQ_TEST_REPORT" title="ARCH_BB_REPORTS">REQ_TEST_REPORT</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>Collect what each step produced (documentation, test results, coverage, analysis results, trace elements) and build the report of a component, of a variant and of the product line, with the pages a project adds. They check the trace elements against the schema of the project and report missing links.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id8">
+<h3>Interfaces</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>With</p></th>
+<th class="head"><p>Gets from it</p></th>
+<th class="head"><p>Gives to it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pipeline</p></td>
+<td><p>The files for the report and the feature configuration</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPL model</p></td>
+<td><p>The components of the variant</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>Build runner</p></td>
+<td><p>The test results and coverage, and the start of the report build</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reader of the report</p></td>
+<td><p>-</p></td>
+<td><p>The report of a component, of a variant and of the product line</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="project-information">
+<h2>Project information</h2>
+<div class="need_container docutils container" id="SNCB-a7a47f1e">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_arch docutils align-default" id="ARCH_BB_PROJECT_INFORMATION">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Building block</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">Project information</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#ARCH_BB_PROJECT_INFORMATION" title="ARCH_BB_PROJECT_INFORMATION">ARCH_BB_PROJECT_INFORMATION</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">realises: <span class="realises"><span><a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_INFORMATION" title="ARCH_BB_PROJECT_INFORMATION">REQ_BUILD_INFORMATION</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>Gives the variants, platforms and build targets in a machine-readable form, so an IDE or a graphical user interface can offer them.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id9">
+<h3>Interfaces</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>With</p></th>
+<th class="head"><p>Gets from it</p></th>
+<th class="head"><p>Gives to it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SPL model</p></td>
+<td><p>The variants, platforms and build targets</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>User interface, or an IDE</p></td>
+<td><p>-</p></td>
+<td><p>The variants, platforms and build targets, in a machine-readable form</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="user-interface">
+<h2>User interface</h2>
+<div class="need_container docutils container" id="SNCB-37cfc790">
+<table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_arch docutils align-default" id="ARCH_BB_USER_INTERFACE">
+<tbody>
+<tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Building block</span></span>: </span><strong><span><span class="needs_title"><span class="needs_data">User interface</span></span></span></strong><span> <span class="needs-id"><a class="reference internal" href="#ARCH_BB_USER_INTERFACE" title="ARCH_BB_USER_INTERFACE">ARCH_BB_USER_INTERFACE</a></span>  <span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span> </span></div>
+</div>
+</td>
+</tr>
+<tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
+<div class="line"><span><span></span></span></div>
+<div class="line"><span><div class="line">realises: <span class="realises"><span><a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_ONE_COMMAND" title="ARCH_BB_USER_INTERFACE">REQ_BUILD_ONE_COMMAND</a>, <a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_SAME_COMMAND" title="ARCH_BB_USER_INTERFACE">REQ_BUILD_SAME_COMMAND</a>, <a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_TYPE" title="ARCH_BB_USER_INTERFACE">REQ_BUILD_TYPE</a>, <a class="reference internal" href="use-cases/build-variant.html#REQ_BUILD_USER_SELECTION" title="ARCH_BB_USER_INTERFACE">REQ_BUILD_USER_SELECTION</a></span></span></div>
+</span></div>
+</div>
+</td>
+</tr>
+<tr class="need content row-odd"><td class="need content" colspan="1"><p>The command line and the graphical user interface. Both only take the user selection and start one of the other blocks.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id10">
+<h3>Interfaces</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>With</p></th>
+<th class="head"><p>Gets from it</p></th>
+<th class="head"><p>Gives to it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>User</p></td>
+<td><p>A command, or the user selection in the graphical user interface</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>Parser</p></td>
+<td><p>The error position in a file that does not fit the format</p></td>
+<td><p>The project folder and its search settings</p></td>
+</tr>
+<tr class="row-even"><td><p>SPL model</p></td>
+<td><p>An unknown variant or platform, by name</p></td>
+<td><p>The user selection to check</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pipeline</p></td>
+<td><p>-</p></td>
+<td><p>The user selection to run</p></td>
+</tr>
+<tr class="row-even"><td><p>Feature configuration</p></td>
+<td><p>The differences between the two selections</p></td>
+<td><p>Two selections to compare</p></td>
+</tr>
+<tr class="row-odd"><td><p>Project information</p></td>
+<td><p>The variants, platforms and build targets, in a machine-readable form</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
 </section>
 
 
@@ -82,7 +1087,7 @@
       <tr><th>Scale</th><th>Projection</th></tr>
       <tr><td>1 : n variants</td><td><img src="../_static/logo.svg" alt="First-angle projection"></td></tr>
       <tr><th>Drawn</th><th>Date</th></tr>
-      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-17</td></tr>
     </table>
   </div>
   </div>

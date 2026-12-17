@@ -6,7 +6,7 @@
 <title>Get documentation and reports for every product and platform · yanga-project</title>
 <link rel="icon" href="../../_static/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=880f294b" />
 <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
 <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
 <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
@@ -46,6 +46,7 @@
   <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../overview.html">Overview</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../use-cases.html">Use cases</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="definition-files.html">Describe the product line in definition files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="feature-model.html">Capture what the products have in common and where they differ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="components.html">Split the functionality into components that the variants share</a></li>
 <li class="toctree-l3"><a class="reference internal" href="build-variant.html">Build a variant for a platform with one command</a></li>
@@ -78,7 +79,7 @@
   
   <section id="get-documentation-and-reports-for-every-product-and-platform">
 <h1>Get documentation and reports for every product and platform</h1>
-<div class="need_container docutils container" id="SNCB-3ff24e13">
+<div class="need_container docutils container" id="SNCB-9d6d18fc">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_uc docutils align-default" id="UC_REPORTS">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -100,7 +101,7 @@
 </div>
 <section id="report-of-a-variant">
 <h2>Report of a variant</h2>
-<div class="need_container docutils container" id="SNCB-8a2709a4">
+<div class="need_container docutils container" id="SNCB-ffa7acc4">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_VARIANT">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -111,6 +112,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_VARIANT">UC_REPORTS</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_REPORTS" title="REQ_REPORT_VARIANT">ARCH_BB_REPORTS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -124,7 +126,7 @@
 </section>
 <section id="documentation-of-the-components">
 <h2>Documentation of the components</h2>
-<div class="need_container docutils container" id="SNCB-f08d70a5">
+<div class="need_container docutils container" id="SNCB-8c05e440">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_COMPONENT_DOCUMENTATION">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -135,6 +137,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_COMPONENT_DOCUMENTATION">UC_REPORTS</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_REPORTS" title="REQ_REPORT_COMPONENT_DOCUMENTATION">ARCH_BB_REPORTS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -148,7 +151,7 @@
 </section>
 <section id="report-configured-by-the-feature-selection">
 <h2>Report configured by the feature selection</h2>
-<div class="need_container docutils container" id="SNCB-5f540783">
+<div class="need_container docutils container" id="SNCB-f6f2a9ff">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_FEATURE_CONFIGURATION">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -159,6 +162,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_FEATURE_CONFIGURATION">UC_REPORTS</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_FEATURE_CONFIGURATION" title="REQ_REPORT_FEATURE_CONFIGURATION">ARCH_BB_FEATURE_CONFIGURATION</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_REPORTS" title="REQ_REPORT_FEATURE_CONFIGURATION">ARCH_BB_REPORTS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -172,7 +176,7 @@
 </section>
 <section id="artifacts-for-the-report">
 <h2>Artifacts for the report</h2>
-<div class="need_container docutils container" id="SNCB-88694e25">
+<div class="need_container docutils container" id="SNCB-6fb208b8">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_ARTIFACTS">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -183,6 +187,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_ARTIFACTS">UC_REPORTS</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_PIPELINE" title="REQ_REPORT_ARTIFACTS">ARCH_BB_PIPELINE</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_REPORTS" title="REQ_REPORT_ARTIFACTS">ARCH_BB_REPORTS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -196,7 +201,7 @@
 </section>
 <section id="traceable-elements">
 <h2>Traceable elements</h2>
-<div class="need_container docutils container" id="SNCB-976a74ac">
+<div class="need_container docutils container" id="SNCB-0eaae373">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_TRACE_ELEMENTS">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -207,6 +212,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_TRACE_ELEMENTS">UC_REPORTS</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_REPORTS" title="REQ_REPORT_TRACE_ELEMENTS">ARCH_BB_REPORTS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -220,7 +226,7 @@
 </section>
 <section id="trace-schema">
 <h2>Trace schema</h2>
-<div class="need_container docutils container" id="SNCB-16e2db5a">
+<div class="need_container docutils container" id="SNCB-f9611644">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_TRACE_SCHEMA">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -231,6 +237,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_TRACE_SCHEMA">UC_REPORTS</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_REPORTS" title="REQ_REPORT_TRACE_SCHEMA">ARCH_BB_REPORTS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -244,7 +251,7 @@
 </section>
 <section id="aggregated-report-of-a-variant">
 <h2>Aggregated report of a variant</h2>
-<div class="need_container docutils container" id="SNCB-15030482">
+<div class="need_container docutils container" id="SNCB-4b87e617">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_VARIANT_AGGREGATED">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -255,6 +262,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_VARIANT_AGGREGATED">UC_REPORTS</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_REPORTS" title="REQ_REPORT_VARIANT_AGGREGATED">ARCH_BB_REPORTS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -268,7 +276,7 @@
 </section>
 <section id="report-of-the-product-line">
 <h2>Report of the product line</h2>
-<div class="need_container docutils container" id="SNCB-ee1aa2c4">
+<div class="need_container docutils container" id="SNCB-31c63100">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_PRODUCT_LINE">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -279,6 +287,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_PRODUCT_LINE">UC_REPORTS</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_REPORTS" title="REQ_REPORT_PRODUCT_LINE">ARCH_BB_REPORTS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -292,7 +301,7 @@
 </section>
 <section id="pages-of-the-project">
 <h2>Pages of the project</h2>
-<div class="need_container docutils container" id="SNCB-19086c2f">
+<div class="need_container docutils container" id="SNCB-37b0b7c1">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_REPORT_PROJECT_PAGES">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -303,6 +312,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_REPORTS" title="REQ_REPORT_PROJECT_PAGES">UC_REPORTS</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_REPORTS" title="REQ_REPORT_PROJECT_PAGES">ARCH_BB_REPORTS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -327,7 +337,7 @@
       <tr><th>Scale</th><th>Projection</th></tr>
       <tr><td>1 : n variants</td><td><img src="../../_static/logo.svg" alt="First-angle projection"></td></tr>
       <tr><th>Drawn</th><th>Date</th></tr>
-      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-17</td></tr>
     </table>
   </div>
   </div>

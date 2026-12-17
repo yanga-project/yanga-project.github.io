@@ -6,7 +6,7 @@
 <title>Test the components and the variants · yanga-project</title>
 <link rel="icon" href="../../_static/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=6d7c96e2" />
+<link rel="stylesheet" type="text/css" href="../../_static/sheet.css?v=880f294b" />
 <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
 <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
 <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
@@ -46,6 +46,7 @@
   <nav class="chapters" aria-label="Chapters"><details open><summary>Chapters</summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../overview.html">Overview</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../use-cases.html">Use cases</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="definition-files.html">Describe the product line in definition files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="feature-model.html">Capture what the products have in common and where they differ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="components.html">Split the functionality into components that the variants share</a></li>
 <li class="toctree-l3"><a class="reference internal" href="build-variant.html">Build a variant for a platform with one command</a></li>
@@ -78,7 +79,7 @@
   
   <section id="test-the-components-and-the-variants">
 <h1>Test the components and the variants</h1>
-<div class="need_container docutils container" id="SNCB-2b3e0872">
+<div class="need_container docutils container" id="SNCB-c1c4411c">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_uc docutils align-default" id="UC_TESTING">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -100,7 +101,7 @@
 </div>
 <section id="tests-of-a-component">
 <h2>Tests of a component</h2>
-<div class="need_container docutils container" id="SNCB-0a6ca9d4">
+<div class="need_container docutils container" id="SNCB-4742dc49">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_COMPONENT">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -111,6 +112,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_COMPONENT">UC_TESTING</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_TEST_COMPONENT">ARCH_BB_GENERATORS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -124,7 +126,7 @@
 </section>
 <section id="tests-of-an-integration-of-components">
 <h2>Tests of an integration of components</h2>
-<div class="need_container docutils container" id="SNCB-24e0ebfc">
+<div class="need_container docutils container" id="SNCB-0f028e84">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_INTEGRATION">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -135,6 +137,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_INTEGRATION">UC_TESTING</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_TEST_INTEGRATION">ARCH_BB_GENERATORS</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_SPL_MODEL" title="REQ_TEST_INTEGRATION">ARCH_BB_SPL_MODEL</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -148,7 +151,7 @@
 </section>
 <section id="tests-of-a-variant">
 <h2>Tests of a variant</h2>
-<div class="need_container docutils container" id="SNCB-bd2b5bf0">
+<div class="need_container docutils container" id="SNCB-7757bd05">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_VARIANT">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -159,6 +162,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_VARIANT">UC_TESTING</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_TEST_VARIANT">ARCH_BB_GENERATORS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -172,7 +176,7 @@
 </section>
 <section id="test-frameworks">
 <h2>Test frameworks</h2>
-<div class="need_container docutils container" id="SNCB-e2568d4d">
+<div class="need_container docutils container" id="SNCB-1e64900d">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_FRAMEWORKS">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -183,6 +187,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_FRAMEWORKS">UC_TESTING</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_TEST_FRAMEWORKS">ARCH_BB_GENERATORS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -196,7 +201,7 @@
 </section>
 <section id="tests-with-the-configuration-of-the-variant">
 <h2>Tests with the configuration of the variant</h2>
-<div class="need_container docutils container" id="SNCB-87875ada">
+<div class="need_container docutils container" id="SNCB-fbeac8ed">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_VARIANT_CONFIGURATION">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -207,6 +212,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_VARIANT_CONFIGURATION">UC_TESTING</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_FEATURE_CONFIGURATION" title="REQ_TEST_VARIANT_CONFIGURATION">ARCH_BB_FEATURE_CONFIGURATION</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_TEST_VARIANT_CONFIGURATION">ARCH_BB_GENERATORS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -220,7 +226,7 @@
 </section>
 <section id="run-the-tests-of-a-variant">
 <h2>Run the tests of a variant</h2>
-<div class="need_container docutils container" id="SNCB-f5b5b5fc">
+<div class="need_container docutils container" id="SNCB-570df03e">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_RUN_VARIANT">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -231,6 +237,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_RUN_VARIANT">UC_TESTING</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_BUILD_RUNNER" title="REQ_TEST_RUN_VARIANT">ARCH_BB_BUILD_RUNNER</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_TEST_RUN_VARIANT">ARCH_BB_GENERATORS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -244,7 +251,7 @@
 </section>
 <section id="run-the-tests-of-one-component">
 <h2>Run the tests of one component</h2>
-<div class="need_container docutils container" id="SNCB-cdfd9502">
+<div class="need_container docutils container" id="SNCB-acb1c152">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_RUN_COMPONENT">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -255,6 +262,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_RUN_COMPONENT">UC_TESTING</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_BUILD_RUNNER" title="REQ_TEST_RUN_COMPONENT">ARCH_BB_BUILD_RUNNER</a>, <a class="reference internal" href="../building-blocks.html#ARCH_BB_GENERATORS" title="REQ_TEST_RUN_COMPONENT">ARCH_BB_GENERATORS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -268,7 +276,7 @@
 </section>
 <section id="test-results-in-the-report">
 <h2>Test results in the report</h2>
-<div class="need_container docutils container" id="SNCB-6bd91ff6">
+<div class="need_container docutils container" id="SNCB-1eb2707b">
 <table class="need needs_grid_simple needs_layout_clean needs_style_none needs_type_req docutils align-default" id="REQ_TEST_REPORT">
 <tbody>
 <tr class="need head row-odd"><td class="need head"><div class="needs_head line-block">
@@ -279,6 +287,7 @@
 <tr class="need meta row-even"><td class="need meta"><div class="needs_meta line-block">
 <div class="line"><span><span></span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfies"><span><a class="reference internal" href="#UC_TESTING" title="REQ_TEST_REPORT">UC_TESTING</a></span></span></div>
+<div class="line">is realised by: <span class="realises"><span><a class="reference internal" href="../building-blocks.html#ARCH_BB_REPORTS" title="REQ_TEST_REPORT">ARCH_BB_REPORTS</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -303,7 +312,7 @@
       <tr><th>Scale</th><th>Projection</th></tr>
       <tr><td>1 : n variants</td><td><img src="../../_static/logo.svg" alt="First-angle projection"></td></tr>
       <tr><th>Drawn</th><th>Date</th></tr>
-      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-16</td></tr>
+      <tr><td><a href="https://www.maxiniuc.com">www.maxiniuc.com</a></td><td>2026-12-17</td></tr>
     </table>
   </div>
   </div>

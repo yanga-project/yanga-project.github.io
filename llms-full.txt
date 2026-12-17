@@ -115,7 +115,281 @@ Placeholder.
 
 # Building blocks
 
-Placeholder.
+A building block is one functional part of the SPLE platform. Each block has one responsibility. Together, the blocks fulfil the requirements of the use cases. Each block below lists the requirements it realises and its interfaces. A block whose responsibility hides inner parts also has an "Inside" chapter: its inner blocks, how they depend on each other, and why it is split this way. The other blocks stay closed.
+
+## Overview
+
+```{mermaid}
+flowchart LR
+    UI[User<br>interface] --> Parser
+    UI --> Pipeline
+    UI --> SM[SPL model]
+    Parser --> SM
+    Pipeline --> SM
+    Pipeline --> Installers
+    Pipeline --> FC[Feature<br>configuration]
+    Pipeline --> BSG[Build system<br>generators]
+    Pipeline --> BR[Build<br>runner]
+    Pipeline --> Reports
+    BR --> Reports
+    FC --> SM
+    BSG --> SM
+    Reports --> SM
+    UI --> PI[Project<br>information]
+    UI --> FC
+    PI --> SM
+```
+
+An arrow points from a block to a block it uses.
+
+Why these blocks:
+
+- The Parser reads the files and the SPL model holds what they describe, so the model does not depend on the format of the files.
+- The Feature configuration is a block of its own, because features have their own models, selections and editor, apart from the variants and components.
+- The Pipeline only runs steps in order. Installers, Feature configuration, Build system generators, Build runner and Reports are steps, so a platform can replace or add steps without changing the Pipeline.
+- The User interface only takes the user selection. The command line and the graphical user interface therefore start the same blocks.
+- Project information is a block of its own, because an IDE needs the variants and platforms without running a build.
+
+The blocks are functional parts of the platform. Where their code lives is left out.
+
+## Parser
+
+```{arch} Parser
+:id: ARCH_BB_PARSER
+:realises: REQ_DEFINITION_FILES_LOCATION, REQ_DEFINITION_FILES_EXCLUDE, REQ_DEFINITION_FILES_NAME, REQ_COMPONENT_DEFINITION_FILES
+
+Finds the definition files of the product line in the project folder, reads them and reports a file that does not fit the format.
+```
+
+### Interfaces
+
+| With | Gets from it | Gives to it |
+| --- | --- | --- |
+| User interface | The project folder and its search settings | The error position in a file that does not fit the format |
+| SPL model | - | The variants, platforms and components |
+
+## SPL model
+
+```{arch} SPL model
+:id: ARCH_BB_SPL_MODEL
+:realises: REQ_BUILD_UNKNOWN_SELECTION, REQ_COMPONENT_DEFINITION, REQ_COMPONENT_DEPENDENCIES, REQ_COMPONENT_GROUPS, REQ_COMPONENT_ALIAS, REQ_VARIANT_COMPONENTS, REQ_NEW_PLATFORM_VARIANTS, REQ_PLATFORM_DEFINITION, REQ_PLATFORM_COMPONENTS, REQ_VARIANT_PLATFORM_ADDITIONS, REQ_TEST_INTEGRATION, REQ_MODEL_BUILD_SYSTEM_INDEPENDENT
+
+The variants, platforms and components of the product line in memory, with the components of each variant resolved (groups, aliases, dependencies, platform components). It rejects a user selection that names an unknown variant or platform.
+```
+
+### Interfaces
+
+| With | Gets from it | Gives to it |
+| --- | --- | --- |
+| Parser | The variants, platforms and components | - |
+| User interface | The user selection to check | An unknown variant or platform, by name |
+| Pipeline | - | The steps of the platform, and its tools and external repositories |
+| Feature configuration | - | The variant with its components and the files they name |
+| Build system generators | - | The components of the variant on this platform, with their sources, tests and include folders |
+| Reports | - | The components of the variant |
+| Project information | - | The variants, platforms and build targets |
+
+## Feature configuration
+
+```{arch} Feature configuration
+:id: ARCH_BB_FEATURE_CONFIGURATION
+:realises: REQ_COMPONENT_FEATURE_CONFIGURATION, REQ_FEATURE_TOGGLE, REQ_FEATURE_PARAMETER, REQ_FEATURE_DEPENDENCIES, REQ_FEATURE_DEFAULTS, REQ_FEATURE_SELECTION_FILE, REQ_VARIANT_FEATURE_SELECTION, REQ_FEATURE_EXPORT, REQ_FEATURE_TEXT_FORMAT, REQ_FEATURE_EDITOR, REQ_FEATURE_COMPARE, REQ_FEATURE_REPORT, REQ_FEATURE_SCOPE_MODELS, REQ_FEATURE_SCOPE_INDEPENDENT, REQ_PLATFORM_FEATURE_MODEL, REQ_PLATFORM_FEATURE_SELECTION, REQ_VARIANT_PLATFORM_FEATURE_SELECTION, REQ_FEATURE_SELECTION_ONE_MODEL, REQ_FEATURE_SCOPE_EDIT, REQ_VARIANT_PLATFORM_ADDITIONS, REQ_REPORT_FEATURE_CONFIGURATION, REQ_TEST_VARIANT_CONFIGURATION
+
+Reads the feature models and the feature selection of a variant and a platform, checks the dependencies, and generates the files that give the selection to the build, the code and the reports. It also opens the editor and compares two selections.
+```
+
+### Interfaces
+
+| With | Gets from it | Gives to it |
+| --- | --- | --- |
+| Pipeline | Generate the feature configuration, hand the selection to a platform that configures itself, or open the editor | A header file for the code, and data and a document for the report, or the selection in the format of the platform |
+| SPL model | The variant with its components and the files they name | - |
+| User interface | Two selections to compare | The differences between the two selections |
+
+### Inside
+
+```{mermaid}
+flowchart LR
+    Pipeline --> Gen
+    Pipeline --> Hand
+    Pipeline --> Edit
+    UI[User<br>interface] --> Cmp
+    subgraph FC[Feature configuration]
+        Gen[Configuration<br>generator] --> Find[Model and<br>selection finder]
+        Gen --> Check[Selection<br>checker]
+        Hand[Platform selection<br>hand-over] --> Find
+        Edit[Editor<br>launcher] --> Find
+        Cmp[Selection<br>compare] --> Find
+        Cmp --> Check
+    end
+    Find --> SM[SPL model]
+```
+
+Why this split:
+
+- Finding the files is apart from using them, so the generator, the editor and the compare all find the feature model and the selection of a variant the same way.
+- The check of a selection is apart from the generation, so every user of a selection gets the same defaults and the same dependency check.
+- A platform with its own configuration system gets the selection handed over instead of a generated header.
+
+| Inner block | Responsibility |
+| --- | --- |
+| Model and selection finder | Finds the feature model of the product, of a platform, and the selection file of the variant |
+| Selection checker | Fills in the defaults and checks the dependencies of a selection against its feature model |
+| Configuration generator | Writes the header file for the code, and the data and the page for the report |
+| Platform selection hand-over | Gives the selection to a platform that configures itself, as a fragment of its own format |
+| Editor launcher | Opens the editor on the feature model of a variant and saves the selection |
+| Selection compare | Shows two selections, or the selections of all variants, side by side with their differences |
+
+## Pipeline
+
+```{arch} Pipeline
+:id: ARCH_BB_PIPELINE
+:realises: REQ_BUILD_USER_SELECTION, REQ_BUILD_ONE_COMMAND, REQ_PLATFORM_PIPELINE, REQ_PLATFORM_OWN_STEPS, REQ_REPORT_ARTIFACTS
+
+Runs the steps a platform defines, in order, for one user selection. It loads each step by name, so a platform can bring its own steps, and it hands the results of one step to the next.
+```
+
+### Interfaces
+
+| With | Gets from it | Gives to it |
+| --- | --- | --- |
+| User interface | The user selection to run | - |
+| SPL model | The steps of the platform, and its tools and external repositories | - |
+| Installers | The folder of each fetched repository | The tools and the external repositories of the platform |
+| Feature configuration | A header file for the code, and data and a document for the report, or the selection in the format of the platform | Generate the feature configuration, hand the selection to a platform that configures itself, or open the editor |
+| Build system generators | The generated build, and the files each component build makes for the report | The order to generate, with the feature configuration |
+| Build runner | - | The generated build, the build target and the build type |
+| Reports | - | The files for the report and the feature configuration |
+
+### Inside
+
+```{mermaid}
+flowchart LR
+    UI[User<br>interface] --> Run
+    subgraph P[Pipeline]
+        Run[Step<br>runner] --> Sched[Step<br>scheduler]
+        Sched --> Select[Pipeline<br>selector]
+        Run --> Ctx[Run<br>context]
+        Run --> Reg[Result<br>exchange]
+    end
+    Select --> SM[SPL model]
+    Run --> Steps[Installers, Feature configuration,<br>Build system generators,<br>Build runner, Reports]
+```
+
+Why this split:
+
+- Choosing the pipeline, choosing the steps to run and running them are three jobs, so each can change without the others.
+- Steps do not call each other. The step runner gives each step the run context and the results of the steps before it, and puts the results of the step into the result exchange. So a platform can add or replace a step without changing the others.
+
+| Inner block | Responsibility |
+| --- | --- |
+| Pipeline selector | Takes the pipeline of the platform if it has one, else the pipeline of the project, with its included parts |
+| Step scheduler | Decides which steps run: all of them, all up to a named step, or that step alone |
+| Run context | Holds the user selection, the variant, the platform, the paths and the components of the variant for every step |
+| Step runner | Loads each step by its name, runs the steps in order and skips a step whose inputs did not change |
+| Result exchange | Carries the results of one step to the next: generated files, report files, fetched repositories and components |
+
+## Installers
+
+```{arch} Installers
+:id: ARCH_BB_INSTALLERS
+:realises: REQ_BUILD_ONE_COMMAND, REQ_COMPONENT_EXTERNAL, REQ_PLATFORM_TOOLS
+
+The steps that install the tools of a platform and fetch external components, so one command works on a fresh checkout.
+```
+
+### Interfaces
+
+| With | Gets from it | Gives to it |
+| --- | --- | --- |
+| Pipeline | The tools and the external repositories of the platform | The folder of each fetched repository |
+
+## Build system generators
+
+```{arch} Build system generators
+:id: ARCH_BB_GENERATORS
+:realises: REQ_BUILD_SAME_COMMAND, REQ_NEW_PLATFORM_VARIANTS, REQ_NEW_PLATFORM_BUILD_SYSTEM, REQ_PLATFORM_BUILD, REQ_TEST_COMPONENT, REQ_TEST_INTEGRATION, REQ_TEST_VARIANT, REQ_TEST_FRAMEWORKS, REQ_TEST_VARIANT_CONFIGURATION, REQ_TEST_RUN_VARIANT, REQ_TEST_RUN_COMPONENT
+
+Generate the build of one variant for one platform in the build system the platform names: the product itself, the tests of each component and of the variant, coverage and static analysis.
+```
+
+### Interfaces
+
+| With | Gets from it | Gives to it |
+| --- | --- | --- |
+| Pipeline | The order to generate, with the feature configuration | The generated build, and the files each component build makes for the report |
+| SPL model | The components of the variant on this platform, with their sources, tests and include folders | - |
+
+## Build runner
+
+```{arch} Build runner
+:id: ARCH_BB_BUILD_RUNNER
+:realises: REQ_BUILD_TYPE, REQ_BUILD_OUTPUT, REQ_PLATFORM_BUILD, REQ_TEST_RUN_VARIANT, REQ_TEST_RUN_COMPONENT
+
+The steps that configure and run the generated build for the selected build target and build type, and keep the output of each combination apart.
+```
+
+### Interfaces
+
+| With | Gets from it | Gives to it |
+| --- | --- | --- |
+| Pipeline | The generated build, the build target and the build type | - |
+| Build folder | - | The build output, test results and coverage, in the folder of this combination |
+| Reports | - | The test results and coverage, and the start of the report build |
+
+## Reports
+
+```{arch} Reports
+:id: ARCH_BB_REPORTS
+:realises: REQ_COMPONENT_REPORT, REQ_FEATURE_REPORT, REQ_REPORT_VARIANT, REQ_REPORT_COMPONENT_DOCUMENTATION, REQ_REPORT_FEATURE_CONFIGURATION, REQ_REPORT_ARTIFACTS, REQ_REPORT_TRACE_ELEMENTS, REQ_REPORT_TRACE_SCHEMA, REQ_REPORT_VARIANT_AGGREGATED, REQ_REPORT_PRODUCT_LINE, REQ_REPORT_PROJECT_PAGES, REQ_TEST_REPORT
+
+Collect what each step produced (documentation, test results, coverage, analysis results, trace elements) and build the report of a component, of a variant and of the product line, with the pages a project adds. They check the trace elements against the schema of the project and report missing links.
+```
+
+### Interfaces
+
+| With | Gets from it | Gives to it |
+| --- | --- | --- |
+| Pipeline | The files for the report and the feature configuration | - |
+| SPL model | The components of the variant | - |
+| Build runner | The test results and coverage, and the start of the report build | - |
+| Reader of the report | - | The report of a component, of a variant and of the product line |
+
+## Project information
+
+```{arch} Project information
+:id: ARCH_BB_PROJECT_INFORMATION
+:realises: REQ_BUILD_INFORMATION
+
+Gives the variants, platforms and build targets in a machine-readable form, so an IDE or a graphical user interface can offer them.
+```
+
+### Interfaces
+
+| With | Gets from it | Gives to it |
+| --- | --- | --- |
+| SPL model | The variants, platforms and build targets | - |
+| User interface, or an IDE | - | The variants, platforms and build targets, in a machine-readable form |
+
+## User interface
+
+```{arch} User interface
+:id: ARCH_BB_USER_INTERFACE
+:realises: REQ_BUILD_USER_SELECTION, REQ_BUILD_TYPE, REQ_BUILD_ONE_COMMAND, REQ_BUILD_SAME_COMMAND
+
+The command line and the graphical user interface. Both only take the user selection and start one of the other blocks.
+```
+
+### Interfaces
+
+| With | Gets from it | Gives to it |
+| --- | --- | --- |
+| User | A command, or the user selection in the graphical user interface | - |
+| Parser | The error position in a file that does not fit the format | The project folder and its search settings |
+| SPL model | An unknown variant or platform, by name | The user selection to check |
+| Pipeline | - | The user selection to run |
+| Feature configuration | The differences between the two selections | Two selections to compare |
+| Project information | The variants, platforms and build targets, in a machine-readable form | - |
 
 
 # ADR-001: Models as data
@@ -166,7 +440,260 @@ One member of the product line: a selection of features and components. A varian
 
 # Runtime view
 
-Placeholder.
+A runtime view shows how the building blocks work together for one use case. Each chapter below takes one use case and shows it as a sequence diagram. The numbers give the order in which the blocks hand things to each other.
+
+## Describe the product line in definition files
+
+Every command of the user interface starts like this. The diagram shows how the definition files are found and read.
+
+```{mermaid}
+sequenceDiagram
+    actor User
+    participant UI as User interface
+    participant Parser
+    participant SM as SPL model
+    User->>UI: 1. A command for the project folder
+    UI->>Parser: 2. The project folder and its search settings
+    Parser->>Parser: 3. Find the files with the set name outside the left-out folders
+    Parser->>Parser: 4. Read each file and check its format
+    alt Every file fits the format
+        Parser->>SM: 5. The variants, platforms and components of all files
+    else A file does not fit the format
+        Parser-->>UI: 6. The error position in that file
+    end
+```
+
+## Capture what the products have in common and where they differ
+
+A user changes the feature selection of a variant and builds the variant.
+
+```{mermaid}
+sequenceDiagram
+    actor User
+    participant UI as User interface
+    participant Parser
+    participant SM as SPL model
+    participant Pipeline
+    participant FC as Feature configuration
+    participant BSG as Build system generators
+    participant Reports
+    User->>UI: 1. Variant, platform and build target
+    UI->>Parser: 2. Read the definition files
+    Parser->>SM: 3. The variants, platforms and components
+    UI->>Pipeline: 4. Start the pipeline for this selection
+    Pipeline->>FC: 5. Generate the feature configuration
+    SM->>FC: 6. The variant with its components and the files they name
+    FC->>FC: 7. Read the feature model and the feature selection of the variant
+    FC->>FC: 8. Check the dependencies and fill in the defaults
+    FC->>Pipeline: 9. A header file for the code, and data and a document for the report
+    Pipeline->>BSG: 10. Generate the build, with the header file for every component
+    Pipeline->>Reports: 11. The feature configuration, for the report of the variant
+```
+
+## Split the functionality into components that the variants share
+
+A user adds or changes a component and builds a variant that uses it.
+
+```{mermaid}
+sequenceDiagram
+    actor User
+    participant UI as User interface
+    participant Parser
+    participant SM as SPL model
+    participant Pipeline
+    participant Installers
+    participant FC as Feature configuration
+    participant BSG as Build system generators
+    participant BR as Build runner
+    User->>UI: 1. Variant, platform and build target
+    UI->>Parser: 2. Read the definition files
+    Parser->>SM: 3. The components of all files, the variants and the platforms
+    UI->>SM: 4. Check the user selection
+    UI->>Pipeline: 5. Start the pipeline for this selection
+    Pipeline->>Installers: 6. Fetch the external components
+    Installers->>Pipeline: 7. The folder of each fetched repository
+    Pipeline->>FC: 8. Generate the feature configuration of the variant
+    FC->>Pipeline: 9. The generated feature configuration, for every component
+    Pipeline->>BSG: 10. Generate the build
+    BSG->>SM: 11. The components of the variant on this platform
+    SM->>SM: 12. Resolve groups, aliases and external folders
+    SM-->>BSG: 13. Each component with sources, tests and include folders
+    BSG->>BSG: 14. One library for each component, and the product from them
+    Pipeline->>BR: 15. Configure and run the build
+```
+
+## Build a variant for a platform with one command
+
+A user, or continuous integration, builds one variant for one platform.
+
+```{mermaid}
+sequenceDiagram
+    actor User
+    participant UI as User interface
+    participant Parser
+    participant SM as SPL model
+    participant Pipeline
+    participant Installers
+    participant FC as Feature configuration
+    participant BSG as Build system generators
+    participant BR as Build runner
+    User->>UI: 1. Variant, platform, build target and build type
+    UI->>Parser: 2. Read the definition files
+    Parser->>SM: 3. The variants, platforms and components
+    UI->>SM: 4. Check the user selection
+    alt The variant and the platform are known
+        UI->>Pipeline: 5. Start the pipeline for this selection
+        Pipeline->>Installers: 6. Install the tools and fetch the external repositories
+        Pipeline->>FC: 7. Generate the feature configuration of the variant
+        Pipeline->>BSG: 8. Generate the build of the variant for the platform
+        Pipeline->>BR: 9. Configure and run the build
+        BR->>BR: 10. Keep the output in the folder of this combination
+    else The variant or the platform is unknown
+        SM-->>UI: 11. The unknown name
+    end
+```
+
+## Test the components and the variants
+
+A developer runs the tests of a variant, or of one of its components, on a test platform.
+
+```{mermaid}
+sequenceDiagram
+    actor User
+    participant UI as User interface
+    participant Parser
+    participant SM as SPL model
+    participant Pipeline
+    participant Installers
+    participant FC as Feature configuration
+    participant BSG as Build system generators
+    participant BR as Build runner
+    User->>UI: 1. Variant, test platform, test target and maybe one component
+    UI->>Parser: 2. Read the definition files
+    Parser->>SM: 3. The variants, platforms and components
+    UI->>Pipeline: 4. Start the pipeline for this selection
+    Pipeline->>Installers: 5. Install the tools and fetch the test frameworks
+    Pipeline->>FC: 6. Generate the feature configuration of the variant
+    FC->>Pipeline: 7. The generated feature configuration
+    Pipeline->>BSG: 8. Generate the test build
+    SM->>BSG: 9. The tests of each component and of the variant
+    BSG->>BSG: 10. Test builds with the feature configuration of the variant
+    Pipeline->>BR: 11. Build and run the tests of the variant or of one component
+    BR->>BR: 12. Keep results and coverage in the folder of this combination
+```
+
+## Design a platform
+
+A platform engineer changes the definition of a platform and builds a variant for it.
+
+```{mermaid}
+sequenceDiagram
+    actor User
+    participant UI as User interface
+    participant Parser
+    participant SM as SPL model
+    participant Pipeline
+    participant Installers
+    participant BSG as Build system generators
+    participant BR as Build runner
+    User->>UI: 1. Variant, platform, build target and build type
+    UI->>Parser: 2. Read the definition files
+    Parser->>SM: 3. The platform with its tools, components, steps and generators
+    UI->>SM: 4. Check the user selection
+    UI->>Pipeline: 5. Start the pipeline for this selection
+    Pipeline->>SM: 6. The steps of the platform
+    SM-->>Pipeline: 7. The steps of the platform, or else those of the project
+    Pipeline->>Pipeline: 8. Load each step by its name
+    Pipeline->>Installers: 9. Install the tools of the platform
+    Pipeline->>BSG: 10. Generate the build with the generators of the platform
+    SM->>BSG: 11. The components of the variant and of the platform
+    Pipeline->>BR: 12. Configure and run the build with the toolchain of the platform
+```
+
+## Keep the platform features apart from the product features
+
+A user opens one feature selection in the editor: the product selection of a variant, or the selection of a variant for one platform. The other selections stay closed.
+
+```{mermaid}
+sequenceDiagram
+    actor User
+    participant UI as User interface
+    participant Parser
+    participant SM as SPL model
+    participant Pipeline
+    participant FC as Feature configuration
+    User->>UI: 1. A variant, and a platform for the platform features
+    UI->>Parser: 2. Read the definition files
+    Parser->>SM: 3. The feature models, the platforms and the variants
+    UI->>SM: 4. Check the user selection
+    UI->>Pipeline: 5. Start the editor for this selection
+    Pipeline->>SM: 6. The steps that open the feature model of this selection
+    SM-->>Pipeline: 7. The steps of the platform model, or else of the product model
+    Pipeline->>FC: 8. Open the editor
+    SM->>FC: 9. The variant with its components and the files they name
+    FC->>FC: 10. Read the feature model and the one selection of the variant for it
+    FC->>FC: 11. Save the changes into this selection only
+```
+
+## Build the existing variants for a new platform without changing them
+
+The team adds a platform with another build system and builds an existing variant for it. The variant and its components stay as they are.
+
+```{mermaid}
+sequenceDiagram
+    actor User
+    participant UI as User interface
+    participant Parser
+    participant SM as SPL model
+    participant Pipeline
+    participant Installers
+    participant FC as Feature configuration
+    participant BSG as Build system generators
+    participant BR as Build runner
+    User->>UI: 1. Existing variant, new platform and build target
+    UI->>Parser: 2. Read the definition files
+    Parser->>SM: 3. The variants, platforms and components
+    UI->>SM: 4. Check the user selection
+    UI->>Pipeline: 5. Start the pipeline for this selection
+    Pipeline->>SM: 6. The steps of the new platform
+    Pipeline->>Installers: 7. Install the tools of the new platform
+    Pipeline->>FC: 8. Generate the feature configuration of the variant
+    Pipeline->>BSG: 9. Generate the build with the generators of the new platform
+    SM->>BSG: 10. The components of the variant, unchanged
+    BSG->>BSG: 11. Write the build for the build system of the new platform
+    Pipeline->>BR: 12. Run the build with that build system
+```
+
+## Get documentation and reports for every product and platform
+
+Continuous integration builds the report of a variant on one platform.
+
+```{mermaid}
+sequenceDiagram
+    actor CI as Continuous integration
+    participant UI as User interface
+    participant Parser
+    participant SM as SPL model
+    participant Pipeline
+    participant FC as Feature configuration
+    participant BSG as Build system generators
+    participant BR as Build runner
+    participant Reports
+    CI->>UI: 1. Variant, platform and the report target
+    UI->>Parser: 2. Read the definition files
+    Parser->>SM: 3. The variants, platforms and components
+    UI->>Pipeline: 4. Start the pipeline for this selection
+    Pipeline->>FC: 5. Generate the feature configuration of the variant
+    FC->>Pipeline: 6. The feature configuration, for the report
+    Pipeline->>BSG: 7. Generate the build
+    BSG->>Pipeline: 8. The files each component build makes for the report
+    Pipeline->>Reports: 9. The files for the report and the feature configuration
+    SM->>Reports: 10. The components of the variant
+    Reports->>Reports: 11. Write the report configuration of this build
+    Pipeline->>BR: 12. Run the report target
+    BR->>Reports: 13. Start the report build of the variant
+    Reports->>Reports: 14. Write the report of the variant
+```
 
 
 # Use cases
@@ -174,6 +701,7 @@ Placeholder.
 ```{toctree}
 :maxdepth: 1
 
+use-cases/definition-files
 use-cases/feature-model
 use-cases/components
 use-cases/build-variant
@@ -185,134 +713,46 @@ use-cases/reports
 ```
 
 
-# Capture what the products have in common and where they differ
+# Describe the product line in definition files
 
-```{uc} Capture what the products have in common and where they differ
-:id: UC_FEATURE_MODEL
+```{uc} Describe the product line in definition files
+:id: UC_DEFINITION_FILES
 
-The team sells several products from one product line. It wants to define in one place which features exist, which values they can take and how they depend on each other, and to record for each variant what it selects.
+A user describes the variants, platforms and components of the product line in files that are kept with the code, and wants to place and name these files freely.
 ```
 
-## Feature toggle
+## Definition files in any folder
 
-```{req} Feature toggle
-:id: REQ_FEATURE_TOGGLE
-:satisfies: UC_FEATURE_MODEL
+```{req} Definition files in any folder
+:id: REQ_DEFINITION_FILES_LOCATION
+:satisfies: UC_DEFINITION_FILES
 
-A user can define a feature toggle that switches one feature on or off for the whole product line.
+A definition file is found in any folder of the project.
 ```
 
-A toggle is the smallest unit of variability: a variant has the feature or does not have it. Every artifact that differs between variants is switched by the same toggle.
+A user keeps a definition file where it fits the project. No fixed folder layout is needed.
 
-## Feature parameter
+## Folders left out of the search
 
-```{req} Feature parameter
-:id: REQ_FEATURE_PARAMETER
-:satisfies: UC_FEATURE_MODEL
+```{req} Folders left out of the search
+:id: REQ_DEFINITION_FILES_EXCLUDE
+:satisfies: UC_DEFINITION_FILES
 
-A user can define a feature parameter: a value with a range.
+A user can name folders in which no definition file is searched.
 ```
 
-A feature parameter is a value the team adjusts to what a customer needs. The range limits it to the values the product line supports.
+Some folders hold copies or third-party code. A user leaves them out, so their files are not taken as part of the product line.
 
-## Feature dependencies
+## Name of the definition files
 
-```{req} Feature dependencies
-:id: REQ_FEATURE_DEPENDENCIES
-:satisfies: UC_FEATURE_MODEL
+```{req} Name of the definition files
+:id: REQ_DEFINITION_FILES_NAME
+:satisfies: UC_DEFINITION_FILES
 
-A user can define that a feature depends on another feature.
+A user can set the file name by which the definition files are found.
 ```
 
-A dependency says that a feature is available only when another feature is selected.
-
-## Default values
-
-```{req} Default values
-:id: REQ_FEATURE_DEFAULTS
-:satisfies: UC_FEATURE_MODEL
-
-Every feature has a default value.
-```
-
-A new feature then has a defined value in every existing variant, and no variant has to be touched when a feature is added.
-
-## Feature selection in its own file
-
-```{req} Feature selection in its own file
-:id: REQ_FEATURE_SELECTION_FILE
-:satisfies: UC_FEATURE_MODEL
-
-A feature selection is a file separate from the feature model. Its values override the defaults for one configuration.
-```
-
-The feature model belongs to the whole product line; a selection belongs to one configuration. Kept apart, a change to one does not touch the other.
-
-## Feature selection of a variant
-
-```{req} Feature selection of a variant
-:id: REQ_VARIANT_FEATURE_SELECTION
-:satisfies: UC_FEATURE_MODEL
-
-The definition of a variant names the feature selection of that variant.
-```
-
-The components and the feature selection of a variant are defined in one place, the variant model.
-
-## Export for every artifact
-
-```{req} Export for every artifact
-:id: REQ_FEATURE_EXPORT
-:satisfies: UC_FEATURE_MODEL
-
-The feature configuration of a variant is exported in different formats that the artifacts of the product line use.
-```
-
-Code, documentation and tests are all configured from the same selection. Each needs it in a form it can use.
-
-## Text format
-
-```{req} Text format
-:id: REQ_FEATURE_TEXT_FORMAT
-:satisfies: UC_FEATURE_MODEL
-
-The feature model and every feature selection are text files.
-```
-
-Text files are reviewed and versioned like code, and a difference between two revisions can be read.
-
-## Graphical editor
-
-```{req} Graphical editor
-:id: REQ_FEATURE_EDITOR
-:satisfies: UC_FEATURE_MODEL
-
-A user can view and edit the feature configuration of a variant in a graphical editor.
-```
-
-The editor shows only the values the feature model allows, so a user does not need to know the text format.
-
-## Compare variants
-
-```{req} Compare variants
-:id: REQ_FEATURE_COMPARE
-:satisfies: UC_FEATURE_MODEL
-
-A user can compare the feature selections of several variants.
-```
-
-The differences between variants are read from the selections, without reading and comparing files side by side.
-
-## Feature selection in the report
-
-```{req} Feature selection in the report
-:id: REQ_FEATURE_REPORT
-:satisfies: UC_FEATURE_MODEL
-
-The report of a variant contains the feature selection the variant was built with.
-```
-
-A reader of the report sees the feature configuration of the variant without access to the project files.
+A team uses the file name that matches its own naming rules.
 
 
 # Build a variant for a platform with one command
@@ -507,6 +947,136 @@ The report of a variant lists the components the variant was built from.
 ```
 
 A reader of the report sees what the variant consists of without access to the project files.
+
+
+# Capture what the products have in common and where they differ
+
+```{uc} Capture what the products have in common and where they differ
+:id: UC_FEATURE_MODEL
+
+The team sells several products from one product line. It wants to define in one place which features exist, which values they can take and how they depend on each other, and to record for each variant what it selects.
+```
+
+## Feature toggle
+
+```{req} Feature toggle
+:id: REQ_FEATURE_TOGGLE
+:satisfies: UC_FEATURE_MODEL
+
+A user can define a feature toggle that switches one feature on or off for the whole product line.
+```
+
+A toggle is the smallest unit of variability: a variant has the feature or does not have it. Every artifact that differs between variants is switched by the same toggle.
+
+## Feature parameter
+
+```{req} Feature parameter
+:id: REQ_FEATURE_PARAMETER
+:satisfies: UC_FEATURE_MODEL
+
+A user can define a feature parameter: a value with a range.
+```
+
+A feature parameter is a value the team adjusts to what a customer needs. The range limits it to the values the product line supports.
+
+## Feature dependencies
+
+```{req} Feature dependencies
+:id: REQ_FEATURE_DEPENDENCIES
+:satisfies: UC_FEATURE_MODEL
+
+A user can define that a feature depends on another feature.
+```
+
+A dependency says that a feature is available only when another feature is selected.
+
+## Default values
+
+```{req} Default values
+:id: REQ_FEATURE_DEFAULTS
+:satisfies: UC_FEATURE_MODEL
+
+Every feature has a default value.
+```
+
+A new feature then has a defined value in every existing variant, and no variant has to be touched when a feature is added.
+
+## Feature selection in its own file
+
+```{req} Feature selection in its own file
+:id: REQ_FEATURE_SELECTION_FILE
+:satisfies: UC_FEATURE_MODEL
+
+A feature selection is a file separate from the feature model. Its values override the defaults for one configuration.
+```
+
+The feature model belongs to the whole product line; a selection belongs to one configuration. Kept apart, a change to one does not touch the other.
+
+## Feature selection of a variant
+
+```{req} Feature selection of a variant
+:id: REQ_VARIANT_FEATURE_SELECTION
+:satisfies: UC_FEATURE_MODEL
+
+The definition of a variant names the feature selection of that variant.
+```
+
+The components and the feature selection of a variant are defined in one place, the variant model.
+
+## Export for every artifact
+
+```{req} Export for every artifact
+:id: REQ_FEATURE_EXPORT
+:satisfies: UC_FEATURE_MODEL
+
+The feature configuration of a variant is exported in different formats that the artifacts of the product line use.
+```
+
+Code, documentation and tests are all configured from the same selection. Each needs it in a form it can use.
+
+## Text format
+
+```{req} Text format
+:id: REQ_FEATURE_TEXT_FORMAT
+:satisfies: UC_FEATURE_MODEL
+
+The feature model and every feature selection are text files.
+```
+
+Text files are reviewed and versioned like code, and a difference between two revisions can be read.
+
+## Graphical editor
+
+```{req} Graphical editor
+:id: REQ_FEATURE_EDITOR
+:satisfies: UC_FEATURE_MODEL
+
+A user can view and edit the feature configuration of a variant in a graphical editor.
+```
+
+The editor shows only the values the feature model allows, so a user does not need to know the text format.
+
+## Compare variants
+
+```{req} Compare variants
+:id: REQ_FEATURE_COMPARE
+:satisfies: UC_FEATURE_MODEL
+
+A user can compare the feature selections of several variants.
+```
+
+The differences between variants are read from the selections, without reading and comparing files side by side.
+
+## Feature selection in the report
+
+```{req} Feature selection in the report
+:id: REQ_FEATURE_REPORT
+:satisfies: UC_FEATURE_MODEL
+
+The report of a variant contains the feature selection the variant was built with.
+```
+
+A reader of the report sees the feature configuration of the variant without access to the project files.
 
 
 # Build the existing variants for a new platform without changing them
@@ -970,25 +1540,4 @@ A new page is a Markdown file plus one line in `conf.py`:
 The yanga-project now has its own address. Until today, everything about yanga lived in the repositories and in talks on my personal site.
 
 This site is the place for the platform as a whole: the tools, how to work with them, trainings and examples. It starts small, with an overview and the tools sheet, and grows one sheet at a time.
-
-
-# Tools
-
-{.lede}
-The parts the platform is built from. One holds the product line concepts, the other turns them into builds.
-
-<div class="details">
-<section class="detail">
-<span class="tag">DETAIL A · ITEM 1</span>
-<h2>yanga-core</h2>
-<p>The product line concepts: variants, platforms, components and feature models. Independent of any build system.</p>
-<div class="links"><a href="https://github.com/yanga-project/yanga-core">GitHub</a><a href="https://pypi.org/project/yanga-core/">PyPI</a></div>
-</section>
-<section class="detail">
-<span class="tag">DETAIL B · ITEM 2</span>
-<h2>yanga</h2>
-<p>The build system backend for C/C++ product lines, built on yanga-core. Generates and runs the build for every variant and platform.</p>
-<div class="links"><a href="https://github.com/yanga-project/yanga">GitHub</a><a href="https://pypi.org/project/yanga/">PyPI</a><a href="https://yanga.readthedocs.io">Docs</a></div>
-</section>
-</div>
 
