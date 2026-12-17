@@ -3,6 +3,7 @@
 ```{toctree}
 :maxdepth: 1
 
+use-cases/definition-files
 use-cases/feature-model
 use-cases/components
 use-cases/build-variant
