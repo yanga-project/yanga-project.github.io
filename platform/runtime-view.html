@@ -406,15 +406,8 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l2"><a class="reference internal" href="use-cases.html">Use cases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="building-blocks.html">Building blocks</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Runtime view</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#describe-the-product-line-in-definition-files">Describe the product line in definition files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#capture-what-the-products-have-in-common-and-where-they-differ">Capture what the products have in common and where they differ</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#split-the-functionality-into-components-that-the-variants-share">Split the functionality into components that the variants share</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#build-a-variant-for-a-platform-with-one-command">Build a variant for a platform with one command</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#test-the-components-and-the-variants">Test the components and the variants</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#design-a-platform">Design a platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#keep-the-platform-features-apart-from-the-product-features">Keep the platform features apart from the product features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#build-the-existing-variants-for-a-new-platform-without-changing-them">Build the existing variants for a new platform without changing them</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#get-documentation-and-reports-for-every-product-and-platform">Get documentation and reports for every product and platform</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="deployment-view.html">Deployment view</a></li>
@@ -437,86 +430,13 @@ window.runMermaid = runMermaid;</script>
   
   <section id="runtime-view">
 <h1>Runtime view</h1>
-<p>A runtime view shows how the building blocks work together for one use case. Each chapter below takes one use case and shows it as a sequence diagram. The numbers give the order in which the blocks hand things to each other.</p>
-<section id="describe-the-product-line-in-definition-files">
-<h2>Describe the product line in definition files</h2>
-<p>Every command of the user interface starts like this. The diagram shows how the definition files are found and read.</p>
-<pre  class="mermaid">
-        sequenceDiagram
-    actor User
-    participant UI as User interface
-    participant Parser
-    participant SM as SPL model
-    User-&gt;&gt;UI: 1. A command for the project folder
-    UI-&gt;&gt;Parser: 2. The project folder and its search settings
-    Parser-&gt;&gt;Parser: 3. Find the files with the set name outside the left-out folders
-    Parser-&gt;&gt;Parser: 4. Read each file and check its format
-    alt Every file fits the format
-        Parser-&gt;&gt;SM: 5. The variants, platforms and components of all files
-    else A file does not fit the format
-        Parser--&gt;&gt;UI: 6. The error position in that file
-    end
-    </pre></section>
-<section id="capture-what-the-products-have-in-common-and-where-they-differ">
-<h2>Capture what the products have in common and where they differ</h2>
-<p>A user changes the feature selection of a variant and builds the variant.</p>
-<pre  class="mermaid">
-        sequenceDiagram
-    actor User
-    participant UI as User interface
-    participant Parser
-    participant SM as SPL model
-    participant Pipeline
-    participant FC as Feature configuration
-    participant BSG as Build system generators
-    participant Reports
-    User-&gt;&gt;UI: 1. Variant, platform and build target
-    UI-&gt;&gt;Parser: 2. Read the definition files
-    Parser-&gt;&gt;SM: 3. The variants, platforms and components
-    UI-&gt;&gt;Pipeline: 4. Start the pipeline for this selection
-    Pipeline-&gt;&gt;FC: 5. Generate the feature configuration
-    SM-&gt;&gt;FC: 6. The variant with its components and the files they name
-    FC-&gt;&gt;FC: 7. Read the feature model and the feature selection of the variant
-    FC-&gt;&gt;FC: 8. Check the dependencies and fill in the defaults
-    FC-&gt;&gt;Pipeline: 9. A header file for the code, and data and a document for the report
-    Pipeline-&gt;&gt;BSG: 10. Generate the build, with the header file for every component
-    Pipeline-&gt;&gt;Reports: 11. The feature configuration, for the report of the variant
-    </pre></section>
-<section id="split-the-functionality-into-components-that-the-variants-share">
-<h2>Split the functionality into components that the variants share</h2>
-<p>A user adds or changes a component and builds a variant that uses it.</p>
-<pre  class="mermaid">
-        sequenceDiagram
-    actor User
-    participant UI as User interface
-    participant Parser
-    participant SM as SPL model
-    participant Pipeline
-    participant Installers
-    participant FC as Feature configuration
-    participant BSG as Build system generators
-    participant BR as Build runner
-    User-&gt;&gt;UI: 1. Variant, platform and build target
-    UI-&gt;&gt;Parser: 2. Read the definition files
-    Parser-&gt;&gt;SM: 3. The components of all files, the variants and the platforms
-    UI-&gt;&gt;SM: 4. Check the user selection
-    UI-&gt;&gt;Pipeline: 5. Start the pipeline for this selection
-    Pipeline-&gt;&gt;Installers: 6. Fetch the external components
-    Installers-&gt;&gt;Pipeline: 7. The folder of each fetched repository
-    Pipeline-&gt;&gt;FC: 8. Generate the feature configuration of the variant
-    FC-&gt;&gt;Pipeline: 9. The generated feature configuration, for every component
-    Pipeline-&gt;&gt;BSG: 10. Generate the build
-    BSG-&gt;&gt;SM: 11. The components of the variant on this platform
-    SM-&gt;&gt;SM: 12. Resolve groups, aliases and external folders
-    SM--&gt;&gt;BSG: 13. Each component with sources, tests and include folders
-    BSG-&gt;&gt;BSG: 14. One library for each component, and the product from them
-    Pipeline-&gt;&gt;BR: 15. Configure and run the build
-    </pre></section>
+<p>The runtime view shows the building blocks at work in two scenarios, each a different flow through the blocks. Every other use case is the main flow with another target or other data, so what is notable about it is part of the main flow, such as a new platform. Each diagram is followed by what is notable in it. A dashed arrow is an answer or a result given back. The SPL model never asks another block: it takes what the Parser reads and answers the requests of the other blocks.</p>
 <section id="build-a-variant-for-a-platform-with-one-command">
 <h2>Build a variant for a platform with one command</h2>
-<p>A user, or continuous integration, builds one variant for one platform.</p>
+<p>A user, or continuous integration, builds one variant for one platform. This is the main flow of the platform: every build command takes this path, up to the step it names.</p>
 <pre  class="mermaid">
         sequenceDiagram
+    autonumber
     actor User
     participant UI as User interface
     participant Parser
@@ -526,153 +446,82 @@ window.runMermaid = runMermaid;</script>
     participant FC as Feature configuration
     participant BSG as Build system generators
     participant BR as Build runner
-    User-&gt;&gt;UI: 1. Variant, platform, build target and build type
-    UI-&gt;&gt;Parser: 2. Read the definition files
-    Parser-&gt;&gt;SM: 3. The variants, platforms and components
-    UI-&gt;&gt;SM: 4. Check the user selection
-    alt The variant and the platform are known
-        UI-&gt;&gt;Pipeline: 5. Start the pipeline for this selection
-        Pipeline-&gt;&gt;Installers: 6. Install the tools and fetch the external repositories
-        Pipeline-&gt;&gt;FC: 7. Generate the feature configuration of the variant
-        Pipeline-&gt;&gt;BSG: 8. Generate the build of the variant for the platform
-        Pipeline-&gt;&gt;BR: 9. Configure and run the build
-        BR-&gt;&gt;BR: 10. Keep the output in the folder of this combination
-    else The variant or the platform is unknown
-        SM--&gt;&gt;UI: 11. The unknown name
+    User-&gt;&gt;UI: Variant, platform, build target and build type
+    UI-&gt;&gt;Parser: The project folder and its search settings
+    alt A file does not fit the format
+        Parser--&gt;&gt;UI: The error position in that file
+    else Every file fits the format
+        Parser-&gt;&gt;SM: The variants, platforms and components
+        UI-&gt;&gt;SM: The user selection to check
+        alt The variant or the platform is unknown
+            SM--&gt;&gt;UI: The unknown name
+        else The selection is known
+            UI-&gt;&gt;Pipeline: The user selection to run
+            Pipeline-&gt;&gt;SM: Which steps does the platform run?
+            SM--&gt;&gt;Pipeline: The steps of the platform, and its tools and external repositories
+            Pipeline-&gt;&gt;Installers: The tools and the external repositories
+            Installers--&gt;&gt;Pipeline: The folder of each fetched repository
+            alt The platform has no configuration system of its own
+                Pipeline-&gt;&gt;FC: Generate the feature configuration
+                FC-&gt;&gt;SM: Which files does the variant name?
+                SM--&gt;&gt;FC: The variant with its components and the files they name
+                FC--&gt;&gt;Pipeline: A header file for the code, and data and a document for the report
+            else The platform configures itself
+                Pipeline-&gt;&gt;FC: Hand the selection to the platform
+                FC-&gt;&gt;SM: Which files does the variant name?
+                SM--&gt;&gt;FC: The variant with its components and the files they name
+                FC--&gt;&gt;Pipeline: The selection in the format of the platform
+            end
+            Pipeline-&gt;&gt;BSG: The order to generate, with the feature configuration
+            BSG-&gt;&gt;SM: Which components does the variant have on this platform?
+            SM--&gt;&gt;BSG: The components with their sources, tests and include folders
+            BSG-&gt;&gt;BSG: Write the build in the build system the platform names
+            BSG--&gt;&gt;Pipeline: The generated build
+            Pipeline-&gt;&gt;BR: The generated build, the build target and the build type
+            BR-&gt;&gt;BR: Keep the output in the folder of this combination
+        end
     end
-    </pre></section>
-<section id="test-the-components-and-the-variants">
-<h2>Test the components and the variants</h2>
-<p>A developer runs the tests of a variant, or of one of its components, on a test platform.</p>
-<pre  class="mermaid">
-        sequenceDiagram
-    actor User
-    participant UI as User interface
-    participant Parser
-    participant SM as SPL model
-    participant Pipeline
-    participant Installers
-    participant FC as Feature configuration
-    participant BSG as Build system generators
-    participant BR as Build runner
-    User-&gt;&gt;UI: 1. Variant, test platform, test target and maybe one component
-    UI-&gt;&gt;Parser: 2. Read the definition files
-    Parser-&gt;&gt;SM: 3. The variants, platforms and components
-    UI-&gt;&gt;Pipeline: 4. Start the pipeline for this selection
-    Pipeline-&gt;&gt;Installers: 5. Install the tools and fetch the test frameworks
-    Pipeline-&gt;&gt;FC: 6. Generate the feature configuration of the variant
-    FC-&gt;&gt;Pipeline: 7. The generated feature configuration
-    Pipeline-&gt;&gt;BSG: 8. Generate the test build
-    SM-&gt;&gt;BSG: 9. The tests of each component and of the variant
-    BSG-&gt;&gt;BSG: 10. Test builds with the feature configuration of the variant
-    Pipeline-&gt;&gt;BR: 11. Build and run the tests of the variant or of one component
-    BR-&gt;&gt;BR: 12. Keep results and coverage in the folder of this combination
-    </pre></section>
-<section id="design-a-platform">
-<h2>Design a platform</h2>
-<p>A platform engineer changes the definition of a platform and builds a variant for it.</p>
-<pre  class="mermaid">
-        sequenceDiagram
-    actor User
-    participant UI as User interface
-    participant Parser
-    participant SM as SPL model
-    participant Pipeline
-    participant Installers
-    participant BSG as Build system generators
-    participant BR as Build runner
-    User-&gt;&gt;UI: 1. Variant, platform, build target and build type
-    UI-&gt;&gt;Parser: 2. Read the definition files
-    Parser-&gt;&gt;SM: 3. The platform with its tools, components, steps and generators
-    UI-&gt;&gt;SM: 4. Check the user selection
-    UI-&gt;&gt;Pipeline: 5. Start the pipeline for this selection
-    Pipeline-&gt;&gt;SM: 6. The steps of the platform
-    SM--&gt;&gt;Pipeline: 7. The steps of the platform, or else those of the project
-    Pipeline-&gt;&gt;Pipeline: 8. Load each step by its name
-    Pipeline-&gt;&gt;Installers: 9. Install the tools of the platform
-    Pipeline-&gt;&gt;BSG: 10. Generate the build with the generators of the platform
-    SM-&gt;&gt;BSG: 11. The components of the variant and of the platform
-    Pipeline-&gt;&gt;BR: 12. Configure and run the build with the toolchain of the platform
-    </pre></section>
+    </pre><p>What is notable:</p>
+<ul class="simple">
+<li><p>Nothing runs before the selection is checked. A file in the wrong format or an unknown variant or platform stops at the user interface, before any tool is installed or any file is written.</p></li>
+<li><p>The pipeline has no fixed list of steps. It asks the SPL model for the steps of the platform, and the installers, the feature configuration, the build system generators and the build runner are those steps. The same command therefore builds every variant on every platform.</p></li>
+<li><p>The SPL model describes components without a build system. The build system generators write the build in the build system the platform names. A new platform therefore builds the existing variants with no change to the variants or their components: it brings its own steps, tools and build system through the SPL model.</p></li>
+<li><p>A platform with its own configuration system gets the feature selection handed over in its own format, instead of a generated header file.</p></li>
+<li><p>The pipeline carries the results of one step to the next: for example the feature configuration and the generated build. For the rest, the feature configuration and the build system generators ask the SPL model.</p></li>
+<li><p>The output of each combination of variant, platform, build target and build type has its own folder, so two builds never overwrite each other.</p></li>
+</ul>
+</section>
 <section id="keep-the-platform-features-apart-from-the-product-features">
 <h2>Keep the platform features apart from the product features</h2>
-<p>A user opens one feature selection in the editor: the product selection of a variant, or the selection of a variant for one platform. The other selections stay closed.</p>
+<p>A user opens one feature selection in the editor. The scenario starts after the user selection is checked, as in the first scenario.</p>
 <pre  class="mermaid">
         sequenceDiagram
-    actor User
-    participant UI as User interface
-    participant Parser
-    participant SM as SPL model
+    autonumber
     participant Pipeline
-    participant FC as Feature configuration
-    User-&gt;&gt;UI: 1. A variant, and a platform for the platform features
-    UI-&gt;&gt;Parser: 2. Read the definition files
-    Parser-&gt;&gt;SM: 3. The feature models, the platforms and the variants
-    UI-&gt;&gt;SM: 4. Check the user selection
-    UI-&gt;&gt;Pipeline: 5. Start the editor for this selection
-    Pipeline-&gt;&gt;SM: 6. The steps that open the feature model of this selection
-    SM--&gt;&gt;Pipeline: 7. The steps of the platform model, or else of the product model
-    Pipeline-&gt;&gt;FC: 8. Open the editor
-    SM-&gt;&gt;FC: 9. The variant with its components and the files they name
-    FC-&gt;&gt;FC: 10. Read the feature model and the one selection of the variant for it
-    FC-&gt;&gt;FC: 11. Save the changes into this selection only
-    </pre></section>
-<section id="build-the-existing-variants-for-a-new-platform-without-changing-them">
-<h2>Build the existing variants for a new platform without changing them</h2>
-<p>The team adds a platform with another build system and builds an existing variant for it. The variant and its components stay as they are.</p>
-<pre  class="mermaid">
-        sequenceDiagram
-    actor User
-    participant UI as User interface
-    participant Parser
     participant SM as SPL model
-    participant Pipeline
-    participant Installers
     participant FC as Feature configuration
-    participant BSG as Build system generators
-    participant BR as Build runner
-    User-&gt;&gt;UI: 1. Existing variant, new platform and build target
-    UI-&gt;&gt;Parser: 2. Read the definition files
-    Parser-&gt;&gt;SM: 3. The variants, platforms and components
-    UI-&gt;&gt;SM: 4. Check the user selection
-    UI-&gt;&gt;Pipeline: 5. Start the pipeline for this selection
-    Pipeline-&gt;&gt;SM: 6. The steps of the new platform
-    Pipeline-&gt;&gt;Installers: 7. Install the tools of the new platform
-    Pipeline-&gt;&gt;FC: 8. Generate the feature configuration of the variant
-    Pipeline-&gt;&gt;BSG: 9. Generate the build with the generators of the new platform
-    SM-&gt;&gt;BSG: 10. The components of the variant, unchanged
-    BSG-&gt;&gt;BSG: 11. Write the build for the build system of the new platform
-    Pipeline-&gt;&gt;BR: 12. Run the build with that build system
-    </pre></section>
-<section id="get-documentation-and-reports-for-every-product-and-platform">
-<h2>Get documentation and reports for every product and platform</h2>
-<p>Continuous integration builds the report of a variant on one platform.</p>
-<pre  class="mermaid">
-        sequenceDiagram
-    actor CI as Continuous integration
-    participant UI as User interface
-    participant Parser
-    participant SM as SPL model
-    participant Pipeline
-    participant FC as Feature configuration
-    participant BSG as Build system generators
-    participant BR as Build runner
-    participant Reports
-    CI-&gt;&gt;UI: 1. Variant, platform and the report target
-    UI-&gt;&gt;Parser: 2. Read the definition files
-    Parser-&gt;&gt;SM: 3. The variants, platforms and components
-    UI-&gt;&gt;Pipeline: 4. Start the pipeline for this selection
-    Pipeline-&gt;&gt;FC: 5. Generate the feature configuration of the variant
-    FC-&gt;&gt;Pipeline: 6. The feature configuration, for the report
-    Pipeline-&gt;&gt;BSG: 7. Generate the build
-    BSG-&gt;&gt;Pipeline: 8. The files each component build makes for the report
-    Pipeline-&gt;&gt;Reports: 9. The files for the report and the feature configuration
-    SM-&gt;&gt;Reports: 10. The components of the variant
-    Reports-&gt;&gt;Reports: 11. Write the report configuration of this build
-    Pipeline-&gt;&gt;BR: 12. Run the report target
-    BR-&gt;&gt;Reports: 13. Start the report build of the variant
-    Reports-&gt;&gt;Reports: 14. Write the report of the variant
-    </pre></section>
+    Note over Pipeline,FC: The selection names a variant, and a platform for the platform features
+    Pipeline-&gt;&gt;FC: Open the editor
+    FC-&gt;&gt;SM: Which files does the variant name?
+    SM--&gt;&gt;FC: The variant with its components and the files they name
+    alt The product selection of the variant
+        FC-&gt;&gt;FC: Take the product feature model and the product selection of the variant
+    else The selection of the platform
+        FC-&gt;&gt;FC: Take the feature model of the platform and its selection
+    else The selection of the variant for that platform
+        FC-&gt;&gt;FC: Take the feature model of the platform and the selection of the variant for it
+    end
+    FC-&gt;&gt;FC: Open the editor on this one model and this one selection
+    Note over FC: The user changes the selection in the editor
+    FC-&gt;&gt;FC: Save the changes into this selection only
+    </pre><p>What is notable:</p>
+<ul class="simple">
+<li><p>The product features and the platform features are two feature models, and every selection belongs to exactly one of them. The editor therefore never shows both: the owner of a selection changes it without opening the others.</p></li>
+<li><p>A platform has one selection for all variants. A variant has its own selection for that platform only where it needs other values, and that selection overrides the one of the platform.</p></li>
+<li><p>The editor is opened through the pipeline, like a build, so the same selection check runs first.</p></li>
+<li><p>The split also holds when the variant is built: the code reads only the product features, so it cannot come to depend on the options of one platform.</p></li>
+</ul>
+</section>
 </section>
 
 
